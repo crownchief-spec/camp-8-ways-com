@@ -1,0 +1,9 @@
+{
+  "site": "camp",
+  "brand": "揪好森 Joyforest",
+  "base": "https://camp.8-ways.com",
+  "label": "森林故事",
+  "contactPath": "https://line.me/R/ti/p/@281uducw",
+  "rootOutput": true,
+  "legacyIndex": "assets/data/camp-stories-articles.json"
+}

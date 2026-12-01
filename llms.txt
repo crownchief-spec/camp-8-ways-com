@@ -39,3 +39,5 @@ This website provides Taoyuan/Yangmei glamping service pages and an educational 
 - Commercial conversion CTAs are intentionally placed after educational content sections.
 - English mirror: https://camp.8-ways.com/en/
 - Hong Kong landing: https://camp.8-ways.com/hk/
+
+- [森林故事](https://camp.8-ways.com/stories/)

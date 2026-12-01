@@ -8,8 +8,8 @@
     "test:line-assistant": "node --test tests/line-assistant.test.mjs tests/line-campervan-multiturn.test.mjs",
     "report:line-campervan": "node scripts/run-line-campervan-multiturn.mjs",
     "build:calendar-pricing": "esbuild src/bundle/campCalendarPricing.ts --bundle --format=iife --outfile=assets/js/camp-calendar-pricing.js",
-    "build:stories": "node scripts/build-camp-stories.mjs",
-    "build": "npm run build:calendar-pricing && npm run build:stories",
+    "build:stories": "node scripts/build-camp-stories.mjs --merge-existing",
+    "build": "npm run build:calendar-pricing && npm run build:stories && node scripts/build-facebook-stories.mjs",
     "seo:map": "python3 scripts/build-seo-map.py",
     "seo:og": "/usr/bin/python3 scripts/generate-og-images.py",
     "seo:fix-links": "python3 scripts/fix-known-internal-links.py",
@@ -19,7 +19,8 @@
     "seo:audit": "python3 scripts/audit-seo.py",
     "seo:audit-assets": "python3 scripts/audit-site-assets.py",
     "seo:export": "python3 scripts/export-seo-table.py",
-    "seo": "npm run seo:map && npm run seo:og && npm run seo:map && npm run seo:apply && npm run seo:fix-links && npm run seo:image-dimensions && npm run seo:sitemap && npm run seo:audit-assets && npm run seo:audit && npm run seo:export"
+    "seo": "npm run seo:map && npm run seo:og && npm run seo:map && npm run seo:apply && npm run seo:fix-links && npm run seo:image-dimensions && npm run seo:sitemap && npm run seo:audit-assets && npm run seo:audit && npm run seo:export",
+    "build:facebook-stories": "node scripts/build-facebook-stories.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.25.0",
