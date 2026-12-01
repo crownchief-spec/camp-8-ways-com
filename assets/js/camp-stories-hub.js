@@ -44,9 +44,7 @@
       return '<a href="' + escapeHtml(account.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(account.handle) + "</a>";
     }).join("、");
     return '<article class="story-card">' +
-      '<a class="story-card__media" href="' + escapeHtml(article.path) + '">' +
-        '<img src="' + escapeHtml(article.thumbnailImage) + '" alt="' + escapeHtml(article.thumbnailImageAlt) + '" title="' + escapeHtml(article.title) + '" width="' + escapeHtml(article.thumbnailImageWidth) + '" height="' + escapeHtml(article.thumbnailImageHeight) + '" loading="lazy" decoding="async">' +
-      "</a>" +
+      (article.thumbnailReviewApproved && article.reviewedThumbnail ? '<a class="story-card__media" href="' + escapeHtml(article.path) + '"><img src="' + escapeHtml(article.reviewedThumbnail.src) + '" alt="' + escapeHtml(article.reviewedThumbnail.alt) + '" width="' + article.reviewedThumbnail.width + '" height="' + article.reviewedThumbnail.height + '" loading="lazy" decoding="async"></a>' : '') +
       '<div class="story-card__body">' +
         '<div class="story-card__meta"><span>' + escapeHtml(article.category) + "</span><time datetime=\"" + escapeHtml(article.publishedDate) + '\">' + escapeHtml(formatDate(article.publishedDate)) + "</time></div>" +
         '<h3><a href="' + escapeHtml(article.path) + '">' + escapeHtml(article.title) + "</a></h3>" +

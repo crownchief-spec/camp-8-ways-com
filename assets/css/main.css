@@ -7380,3 +7380,7 @@ textarea:focus {
     transition: none;
   }
 }
+
+/* 故事縮圖保留完整畫面；不裁掉直式照片的主體。 */
+.story-card__media img { object-fit: contain; background: #f3f5f3; }
+.story-card:hover .story-card__media img { transform: none; }
