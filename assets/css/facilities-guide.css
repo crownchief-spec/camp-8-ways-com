@@ -207,3 +207,17 @@
   .facility-room-choice-copy > strong { font-size: 15px; }
   .facility-room-choice-copy > span { font-size: 10px; }
 }
+
+/* Decorative line drawings use the space beside each scenario title. */
+.facility-scenario-heading > div { flex: 1; min-width: 0; }
+.facility-scenario-illustration { display: block; flex: 0 0 38px; width: 38px; height: 38px; margin-left: auto; color: #4e6745; opacity: .5; pointer-events: none; }
+@media (min-width: 681px) {
+ .facility-scenario-card { grid-template-columns: 220px minmax(0, 1fr); }
+}
+@media (max-width: 680px) {
+ .facility-scenario-illustration { flex-basis: 36px; width: 36px; height: 36px; }
+}
+@media (max-width: 360px) {
+ .facility-scenario-illustration { flex-basis: 28px; width: 28px; height: 28px; }
+ .facility-scenario-heading { gap: 8px; }
+}
