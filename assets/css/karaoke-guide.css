@@ -1,0 +1,22 @@
+/* Keep karaoke signal routing visible and consistent across guest guides. */
+.karaoke-connection-warning,
+.karaoke-connection-warning strong {
+  color: #a3231e;
+}
+.karaoke-connection-warning {
+  padding: .9rem 1rem;
+  border-left: 4px solid #b92e27;
+  border-radius: 0 .55rem .55rem 0;
+  background: #fff1ee;
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.9;
+}
+.hero .karaoke-connection-warning {
+  max-width: 48rem;
+  margin: 1rem 0;
+}
+.facility-topic-copy > .karaoke-connection-summary {
+  color: #a3231e;
+  font-weight: 700;
+}
