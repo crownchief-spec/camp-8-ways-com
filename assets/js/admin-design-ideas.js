@@ -19,6 +19,16 @@
   }
 
   cards().forEach(function (card) {
+    var sortTools = card.querySelector(".design-idea-sort");
+    var topButton = document.createElement("button");
+    topButton.type = "button";
+    topButton.className = "design-move-btn design-move-btn--top";
+    topButton.dataset.move = "top";
+    topButton.setAttribute("aria-label", "將此構想移到最上方");
+    topButton.title = "移到最上方";
+    topButton.textContent = "置頂";
+    sortTools.insertBefore(topButton, sortTools.querySelector('[data-move="up"]'));
+
     var deleteButton = document.createElement("button");
     deleteButton.type = "button";
     deleteButton.className = "design-delete-btn";
@@ -31,8 +41,10 @@
     cards().forEach(function (card, index) {
       var number = card.querySelector(".design-idea-number");
       if (number) number.textContent = String(index + 1).padStart(2, "0");
+      var top = card.querySelector('[data-move="top"]');
       var up = card.querySelector('[data-move="up"]');
       var down = card.querySelector('[data-move="down"]');
+      if (top) top.disabled = index === 0;
       if (up) up.disabled = index === 0;
       if (down) down.disabled = index === cards().length - 1;
     });
@@ -99,6 +111,11 @@
   }
 
   function moveCard(card, direction) {
+    if (direction === "top" && card.previousElementSibling) {
+      list.insertBefore(card, list.firstElementChild);
+      saveOrder("已移到最上方");
+      card.scrollIntoView({ block: "start" });
+    }
     if (direction === "up" && card.previousElementSibling) {
       list.insertBefore(card, card.previousElementSibling);
       saveOrder();

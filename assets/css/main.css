@@ -1522,6 +1522,15 @@ p:last-child { margin-bottom: 0; }
   cursor: pointer;
 }
 
+.design-move-btn--top {
+  padding: 0;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
 .design-move-btn:disabled {
   opacity: 0.28;
   cursor: default;
