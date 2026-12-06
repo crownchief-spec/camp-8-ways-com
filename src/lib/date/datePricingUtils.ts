@@ -63,16 +63,17 @@ export function resolveResourceRowDisplay(
   if (!cfg.showPrice) {
     return { kind: "hidden" };
   }
-  const key = formatYmdLocal(new Date(y, m, d, 0, 0, 0, 0));
+  const night = new Date(y, m, d);
+  const key = formatYmdLocal(night);
   const specialPrice = calendarSpecialNightlyPrices[key];
+  const weekday = night.getDay();
+  const regularPrice = weekday === 5 ? cfg.friday : weekday === 6 ? cfg.saturday : cfg.weekday;
   const isNewYearsEve = m === 11 && d === 31;
   const amount =
     specialPrice ??
     (holidayOverrideSet.has(key) || isNewYearsEve
       ? cfg.longHoliday
-      : isFridayOrSaturdayLocal(y, m, d)
-        ? cfg.weekend
-        : cfg.weekday);
+      : regularPrice);
   return {
     kind: "price",
     label: cfg.label,

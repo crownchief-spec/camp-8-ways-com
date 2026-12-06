@@ -80,7 +80,8 @@
       shortLabel: "\u71B1\u6C23\u7403",
       originalPrice: 6800,
       weekday: 5800,
-      weekend: 6800,
+      friday: 6800,
+      saturday: 7500,
       longHoliday: 7800,
       showPrice: true
     },
@@ -89,7 +90,8 @@
       shortLabel: "\u96F2\u6735",
       originalPrice: 7800,
       weekday: 5e3,
-      weekend: 6e3,
+      friday: 6e3,
+      saturday: 6800,
       longHoliday: 6800,
       showPrice: true
     },
@@ -113,10 +115,6 @@
 
   // src/lib/date/datePricingUtils.ts
   var BOOKING_WINDOW_MONTHS = 6;
-  function isFridayOrSaturdayLocal(y, m, d) {
-    const dow = new Date(y, m, d).getDay();
-    return dow === 5 || dow === 6;
-  }
   function formatPriceNt(amount) {
     return "$" + amount.toLocaleString("zh-TW");
   }
@@ -131,10 +129,13 @@
     if (!cfg.showPrice) {
       return { kind: "hidden" };
     }
-    const key = formatYmdLocal(new Date(y, m, d, 0, 0, 0, 0));
+    const night = new Date(y, m, d);
+    const key = formatYmdLocal(night);
     const specialPrice = calendarSpecialNightlyPrices[key];
+    const weekday = night.getDay();
+    const regularPrice = weekday === 5 ? cfg.friday : weekday === 6 ? cfg.saturday : cfg.weekday;
     const isNewYearsEve = m === 11 && d === 31;
-    const amount = specialPrice ?? (holidayOverrideSet.has(key) || isNewYearsEve ? cfg.longHoliday : isFridayOrSaturdayLocal(y, m, d) ? cfg.weekend : cfg.weekday);
+    const amount = specialPrice ?? (holidayOverrideSet.has(key) || isNewYearsEve ? cfg.longHoliday : regularPrice);
     return {
       kind: "price",
       label: cfg.label,

@@ -13,8 +13,8 @@ export interface PricedCalendarResource {
   originalPrice: number;
   /** 一般住宿日 */
   weekday: number;
-  /** 一般週末住宿日 */
-  weekend: number;
+  friday: number;
+  saturday: number;
   /** 官方連假每一天所對應的前一住宿晚，以及每年 12/31 跨年夜 */
   longHoliday: number;
   showPrice: true;
@@ -36,7 +36,8 @@ export const calendarResourcePricing: {
     shortLabel: "熱氣球",
     originalPrice: 6800,
     weekday: 5800,
-    weekend: 6800,
+    friday: 6800,
+    saturday: 7500,
     longHoliday: 7800,
     showPrice: true,
   },
@@ -45,7 +46,8 @@ export const calendarResourcePricing: {
     shortLabel: "雲朵",
     originalPrice: 7800,
     weekday: 5000,
-    weekend: 6000,
+    friday: 6000,
+    saturday: 6800,
     longHoliday: 6800,
     showPrice: true,
   },
