@@ -27,7 +27,7 @@
       link.querySelector("[data-room-choice-state]").textContent = selected ? "目前查看" : "查看使用說明";
     });
     status.textContent = "目前查看：" + roomNames[activeRoom] + "，包含帳篷內與專屬草地。";
-    document.title = roomNames[activeRoom] + "設備使用說明｜揪好森";
+    document.title = roomNames[activeRoom] + "入住使用指南｜揪好森";
   }
 
   function scrollTo(target) {
