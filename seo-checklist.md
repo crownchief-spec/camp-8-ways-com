@@ -65,7 +65,7 @@
 ## pages/cloud-tent.html
 - route: `/pages/cloud-tent.html`
 - title: 雲朵房｜假日包場方案｜camp.8-ways.com
-- description: 雲朵房：平日一帳包場、假日一帳包區原價 NT$7,800、打卡優惠 NT$5,000；若要兩房包場，請於同一日期分別預訂雲朵房與熱氣球房，費用依兩房當日價格合計，不另提供包場折扣。
+- description: 雲朵房擁有約50坪室內外專屬空間，包含景觀浴缸、圓頂帳篷、專屬草地、戶外廚房及室內投影。官網訂房價：平日NT$5,000、週五NT$6,000、週六NT$6,800、連假NT$6,800。
 - canonical: `https://camp.8-ways.com/pages/cloud-tent.html`
 - hero image: `../assets/images/cloud-tent/taoyuan-yangmei-cloud-tent-aerial-balloon-cloud-room-layout.jpg`
 - og image: `https://camp.8-ways.com/pages/../assets/images/cloud-tent/taoyuan-yangmei-cloud-tent-aerial-balloon-cloud-room-layout.jpg?page=pages-cloud-tent`

@@ -1,5 +1,5 @@
 /**
- * 查詢空房頁：各資源參考價格（單位：新台幣，未稅／總價依營主實際為準）
+ * 查詢空房頁：各房型官網訂房價（單位：新台幣，未稅／總價依營主實際為準）
  * 修改價格請只改此檔。
  */
 export type CalendarResourceId = "balloon" | "cloud" | "rv";
@@ -9,8 +9,6 @@ export interface PricedCalendarResource {
   label: string;
   /** 月曆格內簡稱 */
   shortLabel: string;
-  /** 原價（僅供維運參考，空房頁不顯示） */
-  originalPrice: number;
   /** 一般住宿日 */
   weekday: number;
   friday: number;
@@ -34,7 +32,6 @@ export const calendarResourcePricing: {
   balloon: {
     label: "熱氣球房",
     shortLabel: "熱氣球",
-    originalPrice: 6800,
     weekday: 5800,
     friday: 6800,
     saturday: 7500,
@@ -44,7 +41,6 @@ export const calendarResourcePricing: {
   cloud: {
     label: "雲朵房",
     shortLabel: "雲朵",
-    originalPrice: 7800,
     weekday: 5000,
     friday: 6000,
     saturday: 6800,

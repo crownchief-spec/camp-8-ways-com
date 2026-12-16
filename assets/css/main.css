@@ -912,21 +912,12 @@ p:last-child { margin-bottom: 0; }
   text-align: right;
 }
 
-.availability-line__price del {
-  color: #7a828c;
-  font-weight: 500;
-}
 
 .availability-line__price strong {
   color: #2f3a45;
   font-weight: 700;
 }
 
-.availability-line__promo-label {
-  font-size: 0.72em;
-  font-weight: 500;
-  color: #5a6570;
-}
 
 /* 已預訂：保留房型原色，整列 50% 透明度以便與可預訂列區分 */
 .availability-line--booked {

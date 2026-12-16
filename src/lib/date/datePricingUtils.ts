@@ -29,13 +29,6 @@ export function formatPriceNt(amount: number): string {
   return "$" + amount.toLocaleString("zh-TW");
 }
 
-export function formatDiscountPriceDisplay(_original: number, discount: number): string {
-  return (
-    '<span class="availability-line__promo-label">官網打卡優惠</span> <strong>' +
-    formatPriceNt(discount) +
-    "</strong>"
-  );
-}
 
 export type ResourceRowDisplay =
   | { kind: "booked"; label: string; shortLabel: string }
@@ -78,7 +71,7 @@ export function resolveResourceRowDisplay(
     kind: "price",
     label: cfg.label,
     shortLabel: cfg.shortLabel,
-    formattedPrice: formatDiscountPriceDisplay(cfg.originalPrice, amount),
+    formattedPrice: `<strong>${formatPriceNt(amount)}</strong>`,
   };
 }
 

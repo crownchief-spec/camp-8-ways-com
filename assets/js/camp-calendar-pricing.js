@@ -1,4 +1,3 @@
-"use strict";
 (() => {
   // src/data/calendar/calendarHolidayBlocks2026.ts
   var calendarHolidayBlocks2026 = [
@@ -78,7 +77,6 @@
     balloon: {
       label: "\u71B1\u6C23\u7403\u623F",
       shortLabel: "\u71B1\u6C23\u7403",
-      originalPrice: 6800,
       weekday: 5800,
       friday: 6800,
       saturday: 7500,
@@ -88,7 +86,6 @@
     cloud: {
       label: "\u96F2\u6735\u623F",
       shortLabel: "\u96F2\u6735",
-      originalPrice: 7800,
       weekday: 5e3,
       friday: 6e3,
       saturday: 6800,
@@ -118,9 +115,6 @@
   function formatPriceNt(amount) {
     return "$" + amount.toLocaleString("zh-TW");
   }
-  function formatDiscountPriceDisplay(_original, discount) {
-    return '<span class="availability-line__promo-label">\u5B98\u7DB2\u6253\u5361\u512A\u60E0</span> <strong>' + formatPriceNt(discount) + "</strong>";
-  }
   function resolveResourceRowDisplay(resourceId, y, m, d, isBooked, holidayOverrideSet) {
     const cfg = calendarResourcePricing[resourceId];
     if (isBooked) {
@@ -140,7 +134,7 @@
       kind: "price",
       label: cfg.label,
       shortLabel: cfg.shortLabel,
-      formattedPrice: formatDiscountPriceDisplay(cfg.originalPrice, amount)
+      formattedPrice: `<strong>${formatPriceNt(amount)}</strong>`
     };
   }
   function startOfToday(now = /* @__PURE__ */ new Date()) {

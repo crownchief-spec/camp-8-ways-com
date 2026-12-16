@@ -128,7 +128,7 @@ function fallbackReply(text, service) {
   if (/幾人|人數|六人|6人|床型|幾張床/.test(value) && service !== "campervan") return "您好～兩個房型都可安排 1～6 人入住，4 人最舒適。熱氣球房有雙人床、雙人沙發床，第 5、6 位加設雙人床墊；雲朵房有 2 張雙人床，第 5、6 位加設雙人床墊。\n\n房型介紹：https://camp.8-ways.com/";
   if (/駕照|幾人|人數|床|設備|衛浴|冷氣|冰箱|清水/.test(value) && service === "campervan") return "您好～露營車是自排自走式，一般小客車駕照即可駕駛，合法乘坐 6 人；車內有兩張雙人床、冷暖氣、冰箱、簡易衛浴與約 110 公升清水。建議睡 5 位成人或 4 位成人加 2 位兒童。\n\n車款與設備：https://van.joyforest.tw/pages/campervan";
   if (/價格|費用|多少錢/.test(value) && service === "campervan") return "您好～謝謝您詢問！露營車平日 3 天 2 夜／48 小時 NT$11,800 起，實際費用會依日期、交還車時間、送車地點、天數與加購項目確認。\n\n價格與車款：https://van.joyforest.tw/pages/campervan";
-  if (/價格|費用|多少錢/.test(value)) return "您好～謝謝您詢問！露營區一般日期參考：熱氣球房官網直訂 NT$5,800，雲朵房打卡優惠 NT$5,000；連續假期、跨年與春節請以空房日曆顯示為準。\n\n空房與價格：https://camp.8-ways.com/pages/availability.html";
+  if (/價格|費用|多少錢/.test(value)) return "您好～謝謝您詢問！露營區週日～週四每晚官網訂房價為熱氣球房 NT$5,800、雲朵房 NT$5,000。各日期房價請查看空房日曆。\n\n空房與價格：https://camp.8-ways.com/pages/availability.html";
   if (/網址|官網|介紹|資料/.test(value)) return "您好～很高興收到您的訊息！\n露營區官網：https://camp.8-ways.com/\n露營車官網：https://van.joyforest.tw/\n\n想看房型、設備、檔期或租車資訊，都可以直接告訴小編。";
   return null;
 }

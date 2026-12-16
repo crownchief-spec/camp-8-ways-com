@@ -241,9 +241,7 @@
 
   function translatePriceDisplay(formattedPrice) {
     if (!isEnLocale || !formattedPrice) return formattedPrice;
-    return formattedPrice
-      .replace(/(?:打卡優惠|官網直訂)/g, "Direct rate ·")
-      .replace(/<strong>\$/g, "<strong>NT$");
+    return formattedPrice.replace(/<strong>\$/g, "<strong>NT$");
   }
 
   /** 已預訂：淡底＋左色條＋單行（非膠囊按鈕） */
@@ -264,7 +262,7 @@
     );
   }
 
-  /** 參考價：無框無底，僅左色條＋房型色＋深灰價格 */
+  /** 官網訂房價：無框無底，僅左色條＋房型色＋深灰價格 */
   function renderPriceLine(roomCss, shortLabel, formattedPrice) {
     shortLabel = translateRoomLabel(shortLabel);
     formattedPrice = translatePriceDisplay(formattedPrice);
