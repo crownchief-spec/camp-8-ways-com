@@ -28,3 +28,8 @@
 
 /api/staff-auth/*
   Cache-Control: private, no-store, no-cache, must-revalidate
+
+/pages/family-booking*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+  Referrer-Policy: no-referrer
+  Cache-Control: no-store

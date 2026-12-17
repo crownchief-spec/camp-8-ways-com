@@ -1,0 +1,46 @@
+.family-booking-page .family-housekeeper {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  column-gap: .35em;
+  margin: 0 0 8px;
+  padding: 7px 5px;
+  border: 2px solid #71866b;
+  border-radius: 9px;
+  background: #e7f0e3;
+  color: #213c24;
+  font-size: clamp(1.125rem, 4.7vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.18;
+  text-align: center;
+}
+.family-booking-page .family-housekeeper--pending {
+  border-color: #b4afa0;
+  background: #f4f1e9;
+  color: #554a36;
+}
+
+@media (max-width: 760px) {
+  .family-booking-page .staff-day-head,
+  .family-booking-page .staff-day-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .family-booking-page .staff-day-head .staff-day-col--date {
+    display: none;
+  }
+  .family-booking-page .staff-day-row .staff-day-col--date {
+    grid-column: 1 / -1;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 4px;
+  }
+  .family-booking-page .staff-day-date {
+    font-size: .94rem;
+  }
+  .family-booking-page .staff-day-flag {
+    margin: 0 0 0 auto;
+  }
+}

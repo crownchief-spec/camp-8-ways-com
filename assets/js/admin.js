@@ -29,7 +29,7 @@
   function safeNextPage() {
     var next = new URLSearchParams(window.location.search).get("next") || "";
     var allowed = [
-      "staff-availability.html",
+      "family-booking.html",
       "admin-revenue.html",
       "admin-cleaning-sop.html",
       "admin-design-ideas.html"

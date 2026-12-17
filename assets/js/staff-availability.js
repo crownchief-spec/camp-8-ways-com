@@ -1,6 +1,8 @@
 (function () {
   var API_BASE = "/api";
   var eventsCache = [];
+  var housekeeping = {};
+  var familyKey = new URLSearchParams(window.location.hash.slice(1)).get("key");
   var rangeFrom = "";
   var rangeUntil = "";
   var WEEKDAYS = ["日", "一", "二", "三", "四", "五", "六"];
@@ -39,6 +41,7 @@
         return;
       }
       xhr.setRequestHeader("Accept", "application/json");
+      if (familyKey) xhr.setRequestHeader("Authorization", "Bearer " + familyKey);
       xhr.setRequestHeader("Cache-Control", "no-cache");
       xhr.onload = function () {
         var data;
@@ -192,6 +195,14 @@
     );
   }
 
+  function renderHousekeeping(ymd, roomTag) {
+    var entry = housekeeping[ymd];
+    var name = entry && entry[roomTag];
+    var assigned = name === "Tina" || name === "美好姐";
+    return '<p class="family-housekeeper' + (assigned ? "" : " family-housekeeper--pending") +
+      '">房務' + (assigned ? ' <strong>' + escapeHtml(name) + '</strong>' : '？') + '</p>';
+  }
+
   function renderRoomCell(events, roomTag) {
     if (!events.length) {
       return '<p class="staff-day-empty">空房</p>';
@@ -273,10 +284,12 @@
           "</div>" +
           '<div class="staff-day-col staff-day-col--cloud">' +
           '<p class="staff-day-col-label">雲朵房（左邊帳篷）</p>' +
+          renderHousekeeping(ymd, "cloud") +
           renderRoomCell(cloud, "cloud") +
           "</div>" +
           '<div class="staff-day-col staff-day-col--balloon">' +
           '<p class="staff-day-col-label">熱氣球房（右邊帳篷）</p>' +
+          renderHousekeeping(ymd, "balloon") +
           renderRoomCell(balloon, "balloon") +
           "</div>" +
           "</div>"
@@ -299,12 +312,13 @@
     statusEl.textContent = "載入中…";
     showFetchError("");
 
-    return apiFetch("/staff-calendar/public-events")
+    return apiFetch("/staff-calendar/family-events")
       .then(function (result) {
         if (!result.data.ok) {
           throw new Error(result.data.error || "載入失敗");
         }
         eventsCache = result.data.events || [];
+        housekeeping = result.data.housekeeping || {};
         rangeFrom = result.data.fromYmd || "";
         rangeUntil = result.data.untilYmd || "";
         var rangeText = "";
@@ -327,6 +341,7 @@
       })
       .catch(function (err) {
         statusEl.textContent = "";
+        eventsEl.replaceChildren();
         showFetchError(err.message || "無法載入資料");
       });
   }

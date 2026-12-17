@@ -440,3 +440,54 @@ export function mergeAndParseCalendars(campIcs, rvIcs) {
   all.sort((a, b) => a.checkInSort - b.checkInSort);
   return all;
 }
+
+const HOUSEKEEPING_TITLE = /^房務[\s｜|:：-]*(Tina|美好姐)\s*$/i;
+const UNCONFIRMED_HOUSEKEEPING = /(?:待房務回覆|待本人回覆|未確認出勤|房務未確認|尚未確認出勤|排班狀態\s*[:：]?\s*(?:待確認|待回覆|暫排|未確認)|^\s*(?:暫排|待確認|未確認)\s*$)/m;
+
+export function isHousekeepingCalendarEntry(summary) {
+  return /^\s*(?:房務|Tina\s*不行|美好姐\s*不行)/i.test(summary);
+}
+
+/** Reads housekeeping shifts from the campsite calendar. An all-day shift starts on its work date. */
+export function getHousekeepingAssignments(campIcs, fromYmd, untilYmd) {
+  const byDate = {};
+  const chunks = unfoldIcs(campIcs).split(/BEGIN:VEVENT\n/).slice(1);
+  for (const chunk of chunks) {
+    const props = parseEventBlock(chunk.split("END:VEVENT")[0]);
+    const title = unescapeIcsText(props.SUMMARY?.value).trim();
+    const match = title.match(HOUSEKEEPING_TITLE);
+    if (!match || props.STATUS?.value.trim().toUpperCase() === "CANCELLED") continue;
+
+    const start = props.DTSTART;
+    if (!start || !start.keyPart.includes("VALUE=DATE") || !/^\d{8}$/.test(start.value.trim())) continue;
+    const raw = start.value.trim();
+    const date = raw.replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3");
+    if (date < fromYmd || date > untilYmd) continue;
+
+    const details = unescapeIcsText(props.DESCRIPTION?.value);
+    const rooms = [];
+    if (/(?:左邊|左帳|雲朵房)/.test(details)) rooms.push("cloud");
+    if (/(?:右邊|右帳|熱氣球房)/.test(details)) rooms.push("balloon");
+    const confirmed =
+      props.STATUS?.value.trim().toUpperCase() !== "TENTATIVE" &&
+      !UNCONFIRMED_HOUSEKEEPING.test(details);
+    const name = match[1].toLowerCase() === "tina" ? "Tina" : "美好姐";
+    const day = byDate[date] ??= { cloud: [], balloon: [], shared: [] };
+    const targets = rooms.length ? rooms : ["shared"];
+    for (const room of targets) day[room].push({ name, confirmed });
+  }
+
+  function assignedName(shifts) {
+    if (!shifts.length || shifts.some(shift => !shift.confirmed)) return null;
+    const names = new Set(shifts.map(shift => shift.name));
+    return names.size === 1 ? shifts[0].name : null;
+  }
+
+  return Object.fromEntries(Object.entries(byDate).map(([date, day]) => [
+    date,
+    {
+      cloud: assignedName(day.cloud.length ? day.cloud : day.shared),
+      balloon: assignedName(day.balloon.length ? day.balloon : day.shared)
+    }
+  ]));
+}
