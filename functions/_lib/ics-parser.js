@@ -448,7 +448,7 @@ export function isHousekeepingCalendarEntry(summary) {
   return /^\s*(?:房務|Tina\s*不行|美好姐\s*不行)/i.test(summary);
 }
 
-/** Reads housekeeping shifts from the campsite calendar. An all-day shift starts on its work date. */
+/** Reads housekeeping shifts using their start date in Taipei, including timed shifts. */
 export function getHousekeepingAssignments(campIcs, fromYmd, untilYmd) {
   const byDate = {};
   const chunks = unfoldIcs(campIcs).split(/BEGIN:VEVENT\n/).slice(1);
@@ -459,9 +459,13 @@ export function getHousekeepingAssignments(campIcs, fromYmd, untilYmd) {
     if (!match || props.STATUS?.value.trim().toUpperCase() === "CANCELLED") continue;
 
     const start = props.DTSTART;
-    if (!start || !start.keyPart.includes("VALUE=DATE") || !/^\d{8}$/.test(start.value.trim())) continue;
+    if (!start) continue;
     const raw = start.value.trim();
-    const date = raw.replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3");
+    if (!/^\d{8}(?:T\d{6}Z?)?$/.test(raw)) continue;
+    // All-day and Taipei-local times already carry the work date; UTC times must be converted.
+    const date = raw.endsWith("Z")
+      ? formatIsoTaipei(parseIcsDateProp(start).date).slice(0, 10)
+      : raw.slice(0, 8).replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3");
     if (date < fromYmd || date > untilYmd) continue;
 
     const details = unescapeIcsText(props.DESCRIPTION?.value);
