@@ -56,3 +56,13 @@
   white-space: nowrap;
   color: #6b501e;
 }
+
+.family-booking-page .family-stay-continuation {
+  margin: 0;
+  padding: 8px 4px;
+  color: #405a40;
+  font-size: .94rem;
+  font-weight: 650;
+  line-height: 1.4;
+  text-align: center;
+}
