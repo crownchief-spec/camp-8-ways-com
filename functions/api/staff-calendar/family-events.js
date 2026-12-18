@@ -47,7 +47,7 @@ export async function onRequestGet({ request, env }) {
   try {
     const { campIcs, rvIcs } = await fetchLiveCalendarSources(env);
     const { fromYmd, untilYmd } = getStaffDisplayRangeYmd();
-    const events = mergeAndParseCalendars(campIcs, rvIcs).filter(event =>
+    const events = mergeAndParseCalendars(campIcs, rvIcs, { fromYmd, untilYmd }).filter(event =>
       event.status !== "CANCELLED" &&
       !isHousekeepingCalendarEntry(event.summary) &&
       event.checkInYmd <= untilYmd &&
