@@ -442,7 +442,7 @@ export function mergeAndParseCalendars(campIcs, rvIcs) {
 }
 
 const HOUSEKEEPING_TITLE = /^房務[\s｜|:：-]*(Tina|美好姐)\s*$/i;
-const UNCONFIRMED_HOUSEKEEPING = /(?:待房務回覆|待本人回覆|未確認出勤|房務未確認|尚未確認出勤|排班狀態\s*[:：]?\s*(?:待確認|待回覆|暫排|未確認)|^\s*(?:暫排|待確認|未確認)\s*$)/m;
+const UNCONFIRMED_HOUSEKEEPING = /(?:待房務回覆|待本人回覆|待本人特別確認|待本人確認|未確認出勤|房務未確認|尚未確認出勤|排班狀態\s*[:：]?\s*(?:待確認|待回覆|暫排|未確認)|^\s*暫排(?:\s*[｜|:：]|\s*$)|^\s*(?:待確認|未確認)\s*$)/m;
 
 export function isHousekeepingCalendarEntry(summary) {
   return /^\s*(?:房務|Tina\s*不行|美好姐\s*不行)/i.test(summary);
@@ -477,17 +477,25 @@ export function getHousekeepingAssignments(campIcs, fromYmd, untilYmd) {
     for (const room of targets) day[room].push({ name, confirmed });
   }
 
-  function assignedName(shifts) {
-    if (!shifts.length || shifts.some(shift => !shift.confirmed)) return null;
+  function assignedShift(shifts) {
     const names = new Set(shifts.map(shift => shift.name));
-    return names.size === 1 ? shifts[0].name : null;
+    if (names.size !== 1) return { name: null, pending: false };
+    return {
+      name: shifts[0].name,
+      pending: shifts.some(shift => !shift.confirmed)
+    };
   }
 
-  return Object.fromEntries(Object.entries(byDate).map(([date, day]) => [
-    date,
-    {
-      cloud: assignedName(day.cloud.length ? day.cloud : day.shared),
-      balloon: assignedName(day.balloon.length ? day.balloon : day.shared)
-    }
-  ]));
+  return Object.fromEntries(Object.entries(byDate).map(([date, day]) => {
+    const cloud = assignedShift(day.cloud.length ? day.cloud : day.shared);
+    const balloon = assignedShift(day.balloon.length ? day.balloon : day.shared);
+    return [
+      date,
+      {
+        cloud: cloud.name,
+        balloon: balloon.name,
+        pending: { cloud: cloud.pending, balloon: balloon.pending }
+      }
+    ];
+  }));
 }

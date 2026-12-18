@@ -199,8 +199,11 @@
     var entry = housekeeping[ymd];
     var name = entry && entry[roomTag];
     var assigned = name === "Tina" || name === "美好姐";
-    return '<p class="family-housekeeper' + (assigned ? "" : " family-housekeeper--pending") +
-      '">房務' + (assigned ? ' <strong>' + escapeHtml(name) + '</strong>' : '？') + '</p>';
+    var awaiting = assigned && entry.pending && entry.pending[roomTag];
+    var css = assigned ? (awaiting ? " family-housekeeper--scheduled" : "") : " family-housekeeper--pending";
+    return '<p class="family-housekeeper' + css +
+      '">房務' + (assigned ? ' <strong>' + escapeHtml(name) + '</strong>' : '？') +
+      (awaiting ? '<small class="family-housekeeper__status">待確認</small>' : '') + '</p>';
   }
 
   function renderRoomCell(events, roomTag) {

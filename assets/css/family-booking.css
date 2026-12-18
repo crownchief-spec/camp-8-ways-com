@@ -44,3 +44,15 @@
     margin: 0 0 0 auto;
   }
 }
+
+.family-booking-page .family-housekeeper--scheduled {
+  border-color: #bc9551;
+  background: #fff3dc;
+  color: #563a12;
+}
+.family-booking-page .family-housekeeper__status {
+  font-size: .75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #6b501e;
+}
