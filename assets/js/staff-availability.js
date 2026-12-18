@@ -206,11 +206,19 @@
       (awaiting ? '<small class="family-housekeeper__status">待確認</small>' : '') + '</p>';
   }
 
-  function renderRoomCell(events, roomTag) {
+  function renderRoomCell(events, roomTag, ymd) {
+    var continuingOnly = events.length > 0 && events.every(function (ev) {
+      return ev.checkInYmd < ymd;
+    });
+    var staffHtml = continuingOnly ? "" : renderHousekeeping(ymd, roomTag);
     if (!events.length) {
-      return '<p class="staff-day-empty">空房</p>';
+      return staffHtml + '<p class="staff-day-empty">空房</p>';
     }
-    return events.map(function (ev) {
+    return staffHtml + events.map(function (ev) {
+      if (ev.checkInYmd < ymd) {
+        var night = Math.round((Date.parse(ymd) - Date.parse(ev.checkInYmd)) / 86400000) + 1;
+        return '<p class="family-stay-continuation">同一組客人入住第 ' + night + ' 晚</p>';
+      }
       return renderBookingBlock(ev, roomTag);
     }).join("");
   }
@@ -287,13 +295,11 @@
           "</div>" +
           '<div class="staff-day-col staff-day-col--cloud">' +
           '<p class="staff-day-col-label">雲朵房（左邊帳篷）</p>' +
-          renderHousekeeping(ymd, "cloud") +
-          renderRoomCell(cloud, "cloud") +
+          renderRoomCell(cloud, "cloud", ymd) +
           "</div>" +
           '<div class="staff-day-col staff-day-col--balloon">' +
           '<p class="staff-day-col-label">熱氣球房（右邊帳篷）</p>' +
-          renderHousekeeping(ymd, "balloon") +
-          renderRoomCell(balloon, "balloon") +
+          renderRoomCell(balloon, "balloon", ymd) +
           "</div>" +
           "</div>"
       );
