@@ -207,13 +207,13 @@
   }
 
   function renderRoomCell(events, roomTag, ymd) {
-    var continuingOnly = events.length > 0 && events.every(function (ev) {
+    if (!events.length) {
+      return '<p class="staff-day-empty">空房</p>';
+    }
+    var continuingOnly = events.every(function (ev) {
       return ev.checkInYmd < ymd;
     });
     var staffHtml = continuingOnly ? "" : renderHousekeeping(ymd, roomTag);
-    if (!events.length) {
-      return staffHtml + '<p class="staff-day-empty">空房</p>';
-    }
     return staffHtml + events.map(function (ev) {
       if (ev.checkInYmd < ymd) {
         var night = Math.round((Date.parse(ymd) - Date.parse(ev.checkInYmd)) / 86400000) + 1;
