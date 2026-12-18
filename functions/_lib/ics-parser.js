@@ -200,14 +200,15 @@ function parseBookingSource(text) {
   return null;
 }
 
+const localDateFormatter = new Intl.DateTimeFormat("en-CA", {
+  timeZone: TZ,
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit"
+});
+
 function localDateParts(date) {
-  const fmt = new Intl.DateTimeFormat("en-CA", {
-    timeZone: TZ,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit"
-  });
-  const parts = fmt.formatToParts(date);
+  const parts = localDateFormatter.formatToParts(date);
   const get = (type) => parts.find((p) => p.type === type)?.value;
   return {
     y: parseInt(get("year"), 10),
@@ -235,23 +236,27 @@ function countNights(start, end, isAllDay) {
   return nights;
 }
 
+const dateFormatterTaipei = new Intl.DateTimeFormat("zh-TW", {
+  timeZone: TZ,
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  weekday: "short"
+});
+
 function formatDateTaipei(date) {
-  return new Intl.DateTimeFormat("zh-TW", {
-    timeZone: TZ,
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    weekday: "short"
-  }).format(date);
+  return dateFormatterTaipei.format(date);
 }
 
+const timeFormatterTaipei = new Intl.DateTimeFormat("zh-TW", {
+  timeZone: TZ,
+  hour: "numeric",
+  minute: "2-digit",
+  hour12: true
+});
+
 function formatTimeTaipei(date) {
-  return new Intl.DateTimeFormat("zh-TW", {
-    timeZone: TZ,
-    hour: "numeric",
-    minute: "2-digit",
-    hour12: true
-  }).format(date);
+  return timeFormatterTaipei.format(date);
 }
 
 function formatIsoTaipei(date) {
@@ -276,14 +281,22 @@ function getStayStatus(now, start, end) {
   return "check-in";
 }
 
-function parseIcsEvents(icsText, calendarName, isRvCalendar) {
+function parseIcsEvents(icsText, calendarName, isRvCalendar, dateRange) {
   const raw = unfoldIcs(icsText);
   const isPublicSnapshot = raw.includes("X-JOYFOREST-PUBLIC:1");
   const parts = raw.split(/BEGIN:VEVENT\r?\n/);
   const events = [];
+  // Keep a margin for UTC/local date boundaries and all-day events with no DTEND.
+  const rawFrom = dateRange && new Date(Date.parse(dateRange.fromYmd) - 2 * 86400000).toISOString().slice(0, 10).replaceAll("-", "");
+  const rawUntil = dateRange && new Date(Date.parse(dateRange.untilYmd) + 86400000).toISOString().slice(0, 10).replaceAll("-", "");
 
   for (let p = 1; p < parts.length; p++) {
     const chunk = parts[p].split(/END:VEVENT/)[0];
+    if (dateRange) {
+      const rawStart = chunk.match(/^DTSTART(?:;[^:\n]*)?:(\d{8})/m)?.[1];
+      const rawEnd = chunk.match(/^DTEND(?:;[^:\n]*)?:(\d{8})/m)?.[1] || rawStart;
+      if ((rawStart && rawStart > rawUntil) || (rawEnd && rawEnd < rawFrom)) continue;
+    }
     const props = parseEventBlock(chunk);
 
     const summary = unescapeIcsText(props.SUMMARY ? props.SUMMARY.value : "");
@@ -429,13 +442,13 @@ export function getStaffDisplayRangeYmd(now = new Date()) {
   };
 }
 
-export function mergeAndParseCalendars(campIcs, rvIcs) {
-  const campEvents = parseIcsEvents(campIcs, CAMP_CALENDAR_NAME, false);
+export function mergeAndParseCalendars(campIcs, rvIcs, dateRange) {
+  const campEvents = parseIcsEvents(campIcs, CAMP_CALENDAR_NAME, false, dateRange);
   if (campIcs === rvIcs && String(campIcs || "").includes("X-JOYFOREST-PUBLIC:1")) {
     campEvents.sort((a, b) => a.checkInSort - b.checkInSort);
     return campEvents;
   }
-  const rvEvents = parseIcsEvents(rvIcs, RV_CALENDAR_NAME, true);
+  const rvEvents = parseIcsEvents(rvIcs, RV_CALENDAR_NAME, true, dateRange);
   const all = campEvents.concat(rvEvents);
   all.sort((a, b) => a.checkInSort - b.checkInSort);
   return all;
@@ -453,6 +466,7 @@ export function getHousekeepingAssignments(campIcs, fromYmd, untilYmd) {
   const byDate = {};
   const chunks = unfoldIcs(campIcs).split(/BEGIN:VEVENT\n/).slice(1);
   for (const chunk of chunks) {
+    if (!chunk.includes("房務")) continue;
     const props = parseEventBlock(chunk.split("END:VEVENT")[0]);
     const title = unescapeIcsText(props.SUMMARY?.value).trim();
     const match = title.match(HOUSEKEEPING_TITLE);
