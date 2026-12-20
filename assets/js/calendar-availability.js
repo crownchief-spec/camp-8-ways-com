@@ -26,6 +26,7 @@
   var STR = isEnLocale
     ? {
         booked: "Booked",
+        unavailable: "Unavailable",
         available: "Available",
         loading: "Loading…",
         pricingError:
@@ -53,6 +54,7 @@
       }
     : {
         booked: "已預訂",
+        unavailable: "不可預訂",
         available: "可預約",
         loading: "載入中…",
         pricingError:
@@ -161,6 +163,7 @@
 
       events.push({
         tags: tags,
+        rvUnavailable: tags.indexOf("rv") !== -1 && /^(暫不開放|不可預訂)(?:\s|$)/.test(summary),
         start: dtStart,
         end: dtEnd,
         isAllDay: isAllDay
@@ -245,7 +248,7 @@
   }
 
   /** 已預訂：淡底＋左色條＋單行（非膠囊按鈕） */
-  function renderBookedLine(roomCss, shortLabel) {
+  function renderBookedLine(roomCss, shortLabel, unavailable) {
     shortLabel = translateRoomLabel(shortLabel);
     return (
       '<div class="availability-line availability-line--booked availability-line--' +
@@ -256,7 +259,7 @@
       '<span class="availability-line__name">' +
       shortLabel +
       "</span>" +
-      '<span class="availability-line__booked">' + STR.booked + "</span>" +
+      '<span class="availability-line__booked">' + (unavailable ? STR.unavailable : STR.booked) + "</span>" +
       "</div>" +
       "</div>"
     );
@@ -309,7 +312,10 @@
 
       var disp = api.resolveResourceRowDisplay(room.id, y, m, d, booked);
       if (disp.kind === "booked") {
-        rowsHtml += renderBookedLine(room.css, disp.shortLabel);
+        var unavailable = room.id === "rv" && events.some(function (ev) {
+          return ev.rvUnavailable && eventOverlapsLocalDay(ev, y, m, d);
+        });
+        rowsHtml += renderBookedLine(room.css, disp.shortLabel, unavailable);
         lineCount++;
       } else if (disp.kind === "price" && showPrices) {
         rowsHtml += renderPriceLine(room.css, disp.shortLabel, disp.formattedPrice);
