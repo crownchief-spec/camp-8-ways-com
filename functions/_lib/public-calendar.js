@@ -162,11 +162,14 @@ function classifyRvBlock(block, dates) {
   ].filter(Boolean).join("\n");
   const hasCampervanWord = /露營車|camper\s*van|campervan|\brv\b/i.test(text);
   const isPending = /^[？?]/.test(title);
-  const isExplicitBlackout = /不可預訂|不可预约|停租|暫停出租|暂停出租|停止出租|自用不外租/i.test(text);
+  const isExplicitBlackout = /不可預訂|不可预约|停租|暫停出租|暂停出租|停止出租|自用不外租|不出租|暫不開放/i.test(text);
+  // 檢修、車檢為停租；一般提醒或客人訂單備註不應封鎖檔期。
+  const isMaintenanceReminder = /提醒|聯絡|联系|預約(?:驗車|車檢|檢修)|預約(?:验车|车检|检修)|取件|取文件/.test(title);
+  const isMaintenanceBlackout = /檢修|检修|車檢|车检|驗車|验车/.test(title) && !isMaintenanceReminder;
   const isRoutineReminder = /驗車|验车|車檢|车检|檢查|检查|整理|清潔|清洁|洗車|洗车|維修|维修|保養|保养|整備|整备|收納|收纳|補給|补给|加油|換油|换油|設備檢查|设备检查/i.test(title);
   const isUnrelatedTravel = !hasCampervanWord && /酒店|飯店|饭店|旅館|旅馆|住宿|機票|机票|航班|出國|出国|石垣島|石垣岛|日本旅遊|日本旅游/i.test(title);
 
-  if (isExplicitBlackout) return "unavailable";
+  if (isExplicitBlackout || (isMaintenanceBlackout && !isUnrelatedTravel)) return "unavailable";
   if (isRoutineReminder || isUnrelatedTravel) return "ignore";
   if (isPending) return "waitlist";
   if (hasCampervanWord || dates.length >= 2) return "booked";
