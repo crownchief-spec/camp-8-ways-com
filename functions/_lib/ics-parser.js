@@ -94,14 +94,20 @@ function parseEventBlock(chunk) {
   return props;
 }
 
-const PACKAGE_BOOKING_NEGATION_RE = /(?:沒(?:有)?|未|不|非|不是|並非)\s*包場/g;
+const PACKAGE_BOOKING_NEGATION_RE = /(?:沒(?:有)?|未|不|非|不是|並非)\s*(?:全區\s*)?包場/g;
 
 export function hasPositivePackageBooking(text) {
   return String(text || "").replace(PACKAGE_BOOKING_NEGATION_RE, "").includes("包場");
 }
 
+export function stripAvailableRoomMentions(text) {
+  return String(text || "").replace(/(?:雲朵房?|熱氣球房?)\s*(?:仍|也)?\s*可(?:以)?\s*接(?:受)?\s*(?:其他|別的)\s*(?:訂單|預訂|預約)/g, "");
+}
+
 function classifyTags(summary, description, isRvCalendar, xTag) {
-  const text = (summary || "") + "\n" + (description || "");
+  const text = isRvCalendar
+    ? (summary || "") + "\n" + (description || "")
+    : stripAvailableRoomMentions((summary || "") + "\n" + (description || ""));
   const tags = [];
   if (hasPositivePackageBooking(text)) {
     tags.push("balloon");
