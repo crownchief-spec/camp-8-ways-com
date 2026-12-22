@@ -1,0 +1,57 @@
+.site-footer .footer-campervan-wrap {
+  margin-top: 1.25rem;
+}
+.site-footer .footer-campervan-promo {
+  display: grid;
+  grid-template-columns: minmax(94px, 30%) minmax(0, 1fr);
+  align-items: center;
+  gap: .8rem;
+  max-width: 31rem;
+  margin: 0 auto;
+  padding: .6rem;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 12px;
+  background: rgba(255,255,255,.07);
+  text-decoration: none;
+  color: #fff;
+}
+.site-footer .footer-campervan-promo:hover,
+.site-footer .footer-campervan-promo:focus-visible {
+  background: rgba(255,255,255,.14);
+  border-color: rgba(255,255,255,.65);
+}
+.site-footer .footer-campervan-promo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.site-footer .footer-campervan-promo__copy {
+  display: grid;
+  gap: .22rem;
+  min-width: 0;
+  line-height: 1.4;
+}
+.site-footer .footer-campervan-promo__title {
+  font-size: .98rem;
+  font-weight: 700;
+  color: #fff;
+}
+.site-footer .footer-campervan-promo__description,
+.site-footer .footer-campervan-promo__link {
+  font-size: .83rem;
+  color: #f5f5f5;
+}
+.site-footer .footer-campervan-promo__link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+@media (max-width: 480px) {
+  .site-footer .footer-campervan-promo {
+    grid-template-columns: minmax(86px, 29%) minmax(0, 1fr);
+    gap: .65rem;
+  }
+}

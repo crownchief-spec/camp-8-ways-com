@@ -14,13 +14,11 @@
   var ROOM_ORDER = isEnLocale
     ? [
         { id: "balloon", label: "The Balloon Tent", css: "balloon" },
-        { id: "cloud", label: "The Cloud Tent", css: "cloud" },
-        { id: "rv", label: "Campervan", css: "rv" }
+        { id: "cloud", label: "The Cloud Tent", css: "cloud" }
       ]
     : [
         { id: "balloon", label: "熱氣球房", css: "balloon" },
-        { id: "cloud", label: "雲朵房", css: "cloud" },
-        { id: "rv", label: "露營車", css: "rv" }
+        { id: "cloud", label: "雲朵房", css: "cloud" }
       ];
 
   var STR = isEnLocale
@@ -306,7 +304,7 @@
     var rowsHtml = "";
     var lineCount = 0;
     var ri;
-    for (ri = 0; ri < ROOM_ORDER.length && lineCount < 3; ri++) {
+    for (ri = 0; ri < ROOM_ORDER.length; ri++) {
       var room = ROOM_ORDER[ri];
       var booked = inBookingWindow && dayStatusForRoom(events, y, m, d, room.id);
 
