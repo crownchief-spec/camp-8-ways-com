@@ -1,5 +1,7 @@
 import {
   hasPositivePackageBooking,
+  isHousekeepingCalendarEntry,
+  stripAvailableRoomMentions,
   mergeAndParseCalendars,
   parseGuestInfo,
   parseRoomGuestCounts
@@ -116,10 +118,10 @@ function propertyDate(block, name) {
 }
 
 function campTags(block) {
-  const text = [
+  const text = stripAvailableRoomMentions([
     firstProperty(block, "SUMMARY"),
     firstProperty(block, "DESCRIPTION")
-  ].join("\n");
+  ].join("\n"));
   const tags = new Set(propertyValues(block, "X-JOYFOREST-TAG"));
   if (hasPositivePackageBooking(text)) {
     tags.add("balloon");
@@ -215,6 +217,7 @@ export function buildPublicAvailabilityIcs({ campIcs, rvIcs, now = new Date() })
   // 只擷取公開檔期必要欄位，避免逐筆 Intl/客戶資料剖析導致 CPU 1102。
   for (const block of eventBlocks(campIcs)) {
     const summary = firstProperty(block, "SUMMARY").trim();
+    if (isHousekeepingCalendarEntry(summary)) continue;
     const tags = campTags(block);
     const guestCountsByRoom = campGuestCounts(block, tags);
     const startDate = propertyDate(block, "DTSTART");
@@ -270,6 +273,7 @@ export function sanitizeLegacyCombinedIcs(ics, now = new Date()) {
   let index = 0;
 
   for (const event of events) {
+    if (isHousekeepingCalendarEntry(event.summary || "")) continue;
     const tags = event.roomTags.filter((tag) => ["balloon", "cloud", "rv"].includes(tag));
     if (!tags.length || /^[？?]/.test(String(event.summary || "").trim())) continue;
     const endDate = safeEndDate(event.checkInYmd, event.checkOutYmd);
