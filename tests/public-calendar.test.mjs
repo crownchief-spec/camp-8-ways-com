@@ -101,3 +101,33 @@ test("room counts stay separate and negated package text does not occupy both ro
   assert.equal(oct27.guestCount, 2);
   assert.doesNotMatch(publicIcs, /沒包場/);
 });
+
+
+test("separate dated room references do not block the other tent", () => {
+  const event = (start, end, summary, description = "") => [
+    "BEGIN:VEVENT", "DTSTART;VALUE=DATE:" + start, "DTEND;VALUE=DATE:" + end,
+    "SUMMARY:" + summary, "DESCRIPTION:" + description, "END:VEVENT"
+  ].join("\r\n");
+  const source = ["BEGIN:VCALENDAR",
+    event("20270109", "20270110", "雲朵房四人", "本筆雲朵房。\\n另有2027/3/6熱氣球房獨立訂單：訂金待收。"),
+    event("20270220", "20270221", "包場", "熱氣球房與雲朵房各4人"),
+    event("20270305", "20270306", "？包場", "兩帳暫留"),
+    event("20270306", "20270307", "熱氣球房包區四人", "本筆為熱氣球房包區，另一帳可另接客。\\n另一筆2027/1/9雲朵房訂金2500元已確認，兩筆訂單分開，不互相沖款。"),
+    event("20261230", "20261231", "熱氣球房四人", "沒有包場，雲朵房仍可接其他訂單。"),
+    event("20270313", "20270314", "熱氣球房", "本筆也預訂雲朵房")
+  , "END:VCALENDAR"].join("\r\n");
+  const empty = "BEGIN:VCALENDAR\r\nEND:VCALENDAR";
+  const output = buildPublicAvailabilityIcs({ campIcs: source, rvIcs: empty, now: new Date("2026-12-25T00:00:00+08:00") });
+  const publicEvents = mergeAndParseCalendars(output, output);
+  const rawEvents = mergeAndParseCalendars(source, empty);
+  for (const events of [publicEvents, rawEvents]) {
+    const tags = date => events.find(e => e.checkInYmd === date)?.roomTags.slice().sort();
+    assert.deepEqual(tags("2027-01-09"), ["cloud"]);
+    assert.deepEqual(tags("2027-02-20"), ["balloon", "cloud"]);
+    assert.deepEqual(tags("2027-03-06"), ["balloon"]);
+    assert.deepEqual(tags("2026-12-30"), ["balloon"]);
+    assert.deepEqual(tags("2027-03-13"), ["balloon", "cloud"]);
+  }
+  assert.equal(publicEvents.some(e => e.checkInYmd === "2027-03-05"), false);
+  assert.doesNotMatch(output, /訂金|另一筆|另有/);
+});

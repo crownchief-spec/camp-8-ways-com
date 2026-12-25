@@ -101,7 +101,13 @@ export function hasPositivePackageBooking(text) {
 }
 
 export function stripAvailableRoomMentions(text) {
-  return String(text || "").replace(/(?:雲朵房?|熱氣球房?)\s*(?:仍|也)?\s*可(?:以)?\s*接(?:受)?\s*(?:其他|別的)\s*(?:訂單|預訂|預約)/g, "");
+  return String(text || "")
+    // DESCRIPTION may contain escaped ICS newlines in the public calendar fast path.
+    .replace(/\\[nN]/g, "\n")
+    // An explicitly separate, dated reservation is not a room in this booking.
+    // Only remove standalone reference lines naming another order, not ordinary room descriptions.
+    .replace(/^[ \t]*(?:[•・-][ \t]*)?(?:另一筆|另有(?:一筆)?|另筆)[ \t]*(?:\d{4}[年/.\-])?\d{1,2}[月/.\-]\d{1,2}(?:日|號)?[ \t]*(?:雲朵房?|熱氣球房?)[^\n]*/gm, "")
+    .replace(/(?:雲朵房?|熱氣球房?)\s*(?:仍|也)?\s*可(?:以)?\s*接(?:受)?\s*(?:其他|別的)\s*(?:訂單|預訂|預約)/g, "");
 }
 
 function classifyTags(summary, description, isRvCalendar, xTag) {
