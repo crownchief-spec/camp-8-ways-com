@@ -188,6 +188,19 @@ def extract_title(html: str) -> str:
     return m.group(1).strip() if m else ""
 
 
+def canonical_page_url(url: str) -> str:
+    """Use Cloudflare's clean route for existing Chinese HTML files."""
+    if not url.startswith(SITE + "/"):
+        return url
+    path = urlparse(url).path
+    if not path.startswith(("/pages/", "/seo/")):
+        return url
+    clean_path = path.removesuffix(".html").rstrip("/")
+    if (ROOT / (clean_path.lstrip("/") + ".html")).is_file():
+        return url.replace(path, clean_path, 1)
+    return url
+
+
 def extract_canonical(html: str) -> str:
     m = re.search(
         r'<link\s+rel=["\']canonical["\']\s+href=["\']([^"\']+)["\']',
@@ -200,12 +213,12 @@ def extract_canonical(html: str) -> str:
             html,
             re.I,
         )
-    return m.group(1).strip() if m else ""
+    return canonical_page_url(m.group(1).strip()) if m else ""
 
 
 def extract_hreflang(html: str) -> str:
     blocks = re.findall(r'<link\s+rel=["\']alternate["\'][^>]*hreflang[^>]*>', html, re.I)
-    return "\n  ".join(blocks)
+    return "\n  ".join(re.sub(r'href=(["\x27])([^"\x27]+)\1', lambda m: f"href={m[1]}{canonical_page_url(m[2])}{m[1]}", b) for b in blocks)
 
 
 def extract_hero_src(html: str) -> str:
@@ -251,7 +264,7 @@ def infer_route(page_file: str, canonical: str) -> str:
         return "/"
     if pf.endswith("/index.html"):
         return "/" + pf[: -len("index.html")]
-    return "/" + pf
+    return canonical_page_url(SITE + "/" + pf).removeprefix(SITE)
 
 
 def resolve_asset_path(src: str, page_file: str) -> str:

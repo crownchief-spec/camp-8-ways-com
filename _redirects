@@ -72,3 +72,10 @@
 /en/seo/night-camping-atmosphere /en/seo/night-camping-atmosphere/ 301
 /en/seo/night-camping-atmosphere.html /en/seo/night-camping-atmosphere/ 301
 /en/seo /en/seo/ 301
+
+# Chinese HTML-file pages: existing directory redirect stubs point to clean canonical URLs
+/pages/availability/ /pages/availability 301
+/pages/balloon-tent-karaoke-guide/ /pages/balloon-tent-karaoke-guide 301
+/pages/balloon-tent/ /pages/balloon-tent 301
+/pages/cloud-tent/ /pages/cloud-tent 301
+/pages/party-event-space/ /pages/party-event-space 301

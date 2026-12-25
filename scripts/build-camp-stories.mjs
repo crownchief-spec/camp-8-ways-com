@@ -250,7 +250,7 @@ function ensureHubInSitemap(articles) {
   let xml = fs.readFileSync(sitemapPath, "utf8");
   xml = xml.replace(/<url>\s*<loc>https:\/\/camp\.8-ways\.com\/stories\/[a-z0-9-]+\/<\/loc>[\s\S]*?<\/url>/g, "");
   const urls = [
-    { loc: `${SITE}/pages/stories.html`, changefreq: "weekly", priority: "0.9" },
+    { loc: `${SITE}/pages/stories`, changefreq: "weekly", priority: "0.9" },
     ...articles.map((item) => ({ loc: `${SITE}/stories/${item.slug}/`, changefreq: "monthly", priority: "0.85" })),
   ];
   for (const entry of urls) {

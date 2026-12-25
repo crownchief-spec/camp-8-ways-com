@@ -7,13 +7,13 @@ Business type: Forest glamping venue in Taoyuan Yangmei, Taiwan
 ## Core pages
 - Home: https://camp.8-ways.com/
 - Home layout section: https://camp.8-ways.com/#layout
-- Balloon tent: https://camp.8-ways.com/pages/balloon-tent.html
-- Cloud tent: https://camp.8-ways.com/pages/cloud-tent.html
-- Campervan stay: https://camp.8-ways.com/pages/campervan.html
-- Location: https://camp.8-ways.com/pages/location.html
-- FAQ: https://camp.8-ways.com/pages/faq.html
-- Booking: https://camp.8-ways.com/pages/booking.html
-- 查詢空房 (calendar room availability): https://camp.8-ways.com/pages/availability.html
+- Balloon tent: https://camp.8-ways.com/pages/balloon-tent
+- Cloud tent: https://camp.8-ways.com/pages/cloud-tent
+- Campervan stay: https://camp.8-ways.com/pages/campervan
+- Location: https://camp.8-ways.com/pages/location
+- FAQ: https://camp.8-ways.com/pages/faq
+- Booking: https://camp.8-ways.com/pages/booking
+- 查詢空房 (calendar room availability): https://camp.8-ways.com/pages/availability
 - Reviews: https://camp.8-ways.com/reviews/
 
 ## Booking/contact

@@ -10,23 +10,23 @@ This website provides Taoyuan/Yangmei glamping service pages and an educational 
 
 ## Key sections
 - Home: https://camp.8-ways.com/
-- Booking: https://camp.8-ways.com/pages/booking.html
-- Availability: https://camp.8-ways.com/pages/availability.html
-- Location: https://camp.8-ways.com/pages/location.html
-- FAQ: https://camp.8-ways.com/pages/faq.html
-- Facilities and usage: https://camp.8-ways.com/pages/facilities.html
+- Booking: https://camp.8-ways.com/pages/booking
+- Availability: https://camp.8-ways.com/pages/availability
+- Location: https://camp.8-ways.com/pages/location
+- FAQ: https://camp.8-ways.com/pages/faq
+- Facilities and usage: https://camp.8-ways.com/pages/facilities
 - Reviews: https://camp.8-ways.com/reviews/
 - SEO Portal: https://camp.8-ways.com/seo/
 
 ## Important service pages
-- Balloon Tent: https://camp.8-ways.com/pages/balloon-tent.html
-- Cloud Tent: https://camp.8-ways.com/pages/cloud-tent.html
-- Campervan: https://camp.8-ways.com/pages/campervan.html
-- Party Event Space: https://camp.8-ways.com/pages/party-event-space.html
-- Balloon Tent Karaoke Guide: https://camp.8-ways.com/pages/balloon-tent-karaoke-guide.html
-- Family Photography Party: https://camp.8-ways.com/pages/family-photography-party.html
-- Pet Photography Party: https://camp.8-ways.com/pages/pet-photography-party.html
-- Forest Graduation Photo: https://camp.8-ways.com/pages/forest-graduation-photo.html
+- Balloon Tent: https://camp.8-ways.com/pages/balloon-tent
+- Cloud Tent: https://camp.8-ways.com/pages/cloud-tent
+- Campervan: https://camp.8-ways.com/pages/campervan
+- Party Event Space: https://camp.8-ways.com/pages/party-event-space
+- Balloon Tent Karaoke Guide: https://camp.8-ways.com/pages/balloon-tent-karaoke-guide
+- Family Photography Party: https://camp.8-ways.com/pages/family-photography-party
+- Pet Photography Party: https://camp.8-ways.com/pages/pet-photography-party
+- Forest Graduation Photo: https://camp.8-ways.com/pages/forest-graduation-photo
 
 ## SEO and crawl resources
 - robots.txt: https://camp.8-ways.com/robots.txt

@@ -18,7 +18,7 @@ PRIORITY = {
 }
 
 CHANGEFREQ = {
-    "/pages/availability.html": "weekly",
+    "/pages/availability": "weekly",
     "/en/pages/availability/": "weekly",
 }
 
@@ -42,11 +42,11 @@ def changefreq_for(route: str) -> str:
 def main() -> None:
     entries = json.loads(MAP_PATH.read_text(encoding="utf-8"))
     stories_hub = ROOT / "pages" / "stories.html"
-    if stories_hub.exists() and not any(entry.get("route") == "/pages/stories.html" for entry in entries):
+    if stories_hub.exists() and not any(entry.get("route") == "/pages/stories" for entry in entries):
         entries.append(
             {
-                "canonical": "https://camp.8-ways.com/pages/stories.html",
-                "route": "/pages/stories.html",
+                "canonical": "https://camp.8-ways.com/pages/stories",
+                "route": "/pages/stories",
                 "noindex": False,
                 "is_redirect": False,
             }
