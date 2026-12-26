@@ -2336,7 +2336,7 @@ p:last-child { margin-bottom: 0; }
   padding: var(--space-lg);
   box-shadow: var(--shadow);
 }
-.highlight-card h3 {
+.highlight-card :is(h2, h3) {
   font-size: 1.0625rem;
   margin: 0 0 var(--space-sm);
   color: var(--color-forest-dark);
@@ -2713,7 +2713,7 @@ footer a:hover { color: #ffffff; }
   .highlight-grid { grid-template-columns: 1fr; }
   .highlight-summary-mobile-2col .highlight-grid { grid-template-columns: repeat(2, 1fr); }
   .highlight-summary-mobile-2col .highlight-card { padding: var(--space-md); }
-  .highlight-summary-mobile-2col .highlight-card h3 { font-size: 0.95rem; }
+  .highlight-summary-mobile-2col .highlight-card :is(h2, h3) { font-size: 0.95rem; }
   .highlight-summary-mobile-2col .highlight-card p { font-size: 0.8125rem; line-height: 1.5; }
   .story-block .story-split {
     grid-template-columns: 1fr;

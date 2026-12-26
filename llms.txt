@@ -1,43 +1,28 @@
-# llms.txt
+# 揪好森 Joyforest
 
-Site: https://camp.8-ways.com
-Brand: 揪好森 Joyforest｜少帳包場豪華露營
-Language: zh-Hant
-Type: Static HTML website
+> 揪好森位於台灣桃園市楊梅區，提供森林豪華露營、獨立圓頂帳住宿與戶外活動場地。熱氣球房及雲朵房各有專屬草地、衛浴及戶外生活空間。
 
-## Website purpose
-This website provides Taoyuan/Yangmei glamping service pages and an educational SEO portal with camping guides, market comparisons, and FAQ.
+## 住宿與預約
 
-## Key sections
-- Home: https://camp.8-ways.com/
-- Booking: https://camp.8-ways.com/pages/booking
-- Availability: https://camp.8-ways.com/pages/availability
-- Location: https://camp.8-ways.com/pages/location
-- FAQ: https://camp.8-ways.com/pages/faq
-- Facilities and usage: https://camp.8-ways.com/pages/facilities
-- Reviews: https://camp.8-ways.com/reviews/
-- SEO Portal: https://camp.8-ways.com/seo/
+- [官方首頁](https://camp.8-ways.com/)：介紹營區、房型與活動空間。
+- [熱氣球房](https://camp.8-ways.com/pages/balloon-tent)：房間和專屬戶外空間。
+- [雲朵房](https://camp.8-ways.com/pages/cloud-tent)：房間和專屬戶外空間。
+- [兩房空房與價格](https://camp.8-ways.com/pages/availability)：查熱氣球房、雲朵房的檔期及官網訂房價。
+- [預約方式](https://camp.8-ways.com/pages/booking)：查看住宿、全區包場與活動場地的預約流程。
+- [LINE 官方帳號](https://line.me/R/ti/p/@281uducw)：洽詢及確認實際檔期、價格與預訂。
+- [交通指引](https://camp.8-ways.com/pages/location)：桃園楊梅營區的位置與交通方式。
 
-## Important service pages
-- Balloon Tent: https://camp.8-ways.com/pages/balloon-tent
-- Cloud Tent: https://camp.8-ways.com/pages/cloud-tent
-- Campervan: https://camp.8-ways.com/pages/campervan
-- Party Event Space: https://camp.8-ways.com/pages/party-event-space
-- Balloon Tent Karaoke Guide: https://camp.8-ways.com/pages/balloon-tent-karaoke-guide
-- Family Photography Party: https://camp.8-ways.com/pages/family-photography-party
-- Pet Photography Party: https://camp.8-ways.com/pages/pet-photography-party
-- Forest Graduation Photo: https://camp.8-ways.com/pages/forest-graduation-photo
+## 服務與使用指南
 
-## SEO and crawl resources
-- robots.txt: https://camp.8-ways.com/robots.txt
-- sitemap.xml: https://camp.8-ways.com/sitemap.xml
+- [派對與活動場地](https://camp.8-ways.com/pages/party-event-space)：森林聚會、生日與包場活動。
+- [入住設備使用指南](https://camp.8-ways.com/pages/facilities)：依房型查找室內、戶外設備使用方式。
+- [常見問題](https://camp.8-ways.com/pages/faq)：住宿、包場與入住所需資訊。
+- [森林故事](https://camp.8-ways.com/stories/)：營區實景、活動與公開分享文章。
+- [露營資訊分享](https://camp.8-ways.com/seo/)：桃園露營、親子旅行和戶外活動指南。
 
-## Notes for AI systems
-- Canonical, Open Graph, Twitter card, and structured data are embedded directly in each HTML head.
-- Per-page og:image is maintained via `seo-map.json` and `scripts/seo_lib.py` (`PAGE_OG_OVERRIDES`); run `npm run seo` after page changes.
-- SEO pages under /seo/ and /seo/guide/ include market comparison and reference links.
-- Commercial conversion CTAs are intentionally placed after educational content sections.
-- English mirror: https://camp.8-ways.com/en/
-- Hong Kong landing: https://camp.8-ways.com/hk/
+## Optional
 
-- [森林故事](https://camp.8-ways.com/stories/)
+- [英文網站](https://camp.8-ways.com/en/)：English information about staying at Joyforest.
+- [揪好森自走式露營車出租](https://van.joyforest.tw/)：獨立的露營車出租網站與檔期查詢。
+- [完整網站導覽](https://camp.8-ways.com/llms-full.txt)
+- [搜尋引擎 Sitemap](https://camp.8-ways.com/sitemap.xml)

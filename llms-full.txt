@@ -6,10 +6,9 @@ Business type: Forest glamping venue in Taoyuan Yangmei, Taiwan
 
 ## Core pages
 - Home: https://camp.8-ways.com/
-- Home layout section: https://camp.8-ways.com/#layout
 - Balloon tent: https://camp.8-ways.com/pages/balloon-tent
 - Cloud tent: https://camp.8-ways.com/pages/cloud-tent
-- Campervan stay: https://camp.8-ways.com/pages/campervan
+- Self-drive campervan rental: https://van.joyforest.tw/
 - Location: https://camp.8-ways.com/pages/location
 - FAQ: https://camp.8-ways.com/pages/faq
 - Booking: https://camp.8-ways.com/pages/booking
@@ -20,13 +19,13 @@ Business type: Forest glamping venue in Taoyuan Yangmei, Taiwan
 - LINE booking link: https://line.me/R/ti/p/@281uducw
 - Reservation is required
 - Check-in and location details are provided after booking confirmation
-- Optional availability reference page loads `data/calendar-basic.ics` (synced from Google Calendar); events mentioning 熱氣球 / 雲朵 / 露營車 are labeled for balloon tent, cloud tent, and campervan respectively. Not a substitute for LINE confirmation.
+- The glamping availability page shows Balloon Tent and Cloud Tent openings and booking rates. Confirm the final booking via the official LINE account. The self-drive campervan calendar is on the separate rental website.
 
 ## Key facts
 - Two independent dome tent areas (熱氣球房 / 雲朵房)
 - Around 100 ping exclusive grass space per area
 - Not a shared dense campsite; each area is independently used
-- Supports glamping stay and campervan-related services
+- Supports forest glamping and private event bookings at the campground.
 
 ## Crawl/index resources
 - robots.txt: https://camp.8-ways.com/robots.txt

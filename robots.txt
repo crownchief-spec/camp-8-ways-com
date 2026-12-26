@@ -6,4 +6,4 @@ Disallow: /pages/staff-availability
 Disallow: /pages/family-booking
 
 Sitemap: https://camp.8-ways.com/sitemap.xml
-LLM: https://camp.8-ways.com/llms.txt
+# 網站內容導覽 https://camp.8-ways.com/llms.txt
