@@ -7384,3 +7384,77 @@ textarea:focus {
 /* 故事縮圖保留完整畫面；不裁掉直式照片的主體。 */
 .story-card__media img { object-fit: contain; background: #f3f5f3; }
 .story-card:hover .story-card__media img { transform: none; }
+
+/* 2026-12-26: admin design ideas, three-column thumbnail gallery. */
+.admin-design-page.design-grid-ready .admin-design-toolbar {
+  display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
+}
+.admin-design-page.design-grid-ready .design-idea-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px; align-items: start;
+}
+.admin-design-page.design-grid-ready .design-idea-card {
+  display:flex; flex-direction:column; grid-template-columns:none; min-width:0; border-radius:12px;
+}
+.admin-design-page.design-grid-ready .design-idea-card__body {
+  display:flex; flex-direction:column; gap:0; padding:0; align-items:stretch;
+}
+.admin-design-page.design-grid-ready .design-idea-card__body > figure,
+.admin-design-page.design-grid-ready .design-idea-card__body > .design-idea-gallery > figure:first-child {
+  border-radius:0; background:#f2f4ef;
+}
+.admin-design-page.design-grid-ready .design-idea-card__body img {
+  aspect-ratio:4 / 3; height:auto; object-fit:contain; width:100%; display:block;
+}
+.admin-design-page.design-grid-ready .design-idea-card__body figcaption { display:none; }
+.admin-design-page.design-grid-ready .design-idea-summary {
+  padding:12px 12px 14px; min-width:0;
+}
+.admin-design-page.design-grid-ready .design-idea-summary > :not(h2) { display:none; }
+.admin-design-page.design-grid-ready .design-idea-summary h2 {
+  margin:0; font-size:clamp(.85rem, 1.6vw, 1.125rem); line-height:1.45; overflow-wrap:anywhere;
+}
+.admin-design-page.design-grid-ready .design-title-button {
+  width:100%; border:0; padding:0; background:transparent; color:inherit; font:inherit;
+  font-weight:700; text-align:left; cursor:pointer;
+}
+.admin-design-page.design-grid-ready .design-title-button:hover { text-decoration:underline; }
+.admin-design-page.design-grid-ready .design-title-button:focus-visible { outline:2px solid #56794f; outline-offset:3px; border-radius:2px; }
+.admin-design-page.design-grid-ready .design-idea-sort { display:none; }
+.admin-design-page.design-grid-ready.design-grid-editing .design-idea-sort {
+  display:flex; flex-direction:row; flex-wrap:wrap; justify-content:center; align-items:center;
+  gap:5px; padding:7px; border-right:0; border-bottom:1px solid #dce4d8;
+}
+.admin-design-page.design-grid-editing .design-idea-sort .design-delete-btn { margin:0; }
+.admin-design-page.design-grid-ready .admin-manual-library { margin-top:26px; }
+.design-detail-dialog {
+  color:#29472f; background:#fff; width:min(760px, calc(100vw - 24px)); max-width:none;
+  max-height:calc(100dvh - 24px); padding:0; border:1px solid #c3d1bf; border-radius:14px;
+  box-shadow:0 15px 60px rgba(20,35,20,.3); overflow:hidden;
+}
+.design-detail-dialog[open] { display:flex; flex-direction:column; }
+.design-detail-dialog::backdrop { background:rgba(8,15,10,.75); }
+.design-detail-header { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 16px; border-bottom:1px solid #dce4d8; }
+.design-detail-header h2 { font-size:1.15rem; margin:0; line-height:1.4; }
+.design-detail-close { flex-shrink:0; min-width:40px; min-height:40px; font-size:24px; background:#edf2ea; border:1px solid #c3d1bf; border-radius:8px; color:#29472f; cursor:pointer; }
+.design-detail-content { overflow:auto; padding:16px; min-height:0; overscroll-behavior:contain; }
+.design-detail-cover { max-width:100%; width:100%; max-height:50dvh; object-fit:contain; display:block; background:#f2f4ef; border-radius:10px; margin-bottom:16px; }
+.design-detail-content p { color:#4d584b; line-height:1.7; margin:0 0 12px; }
+.design-detail-content figcaption { color:#5a6856; font-size:.85rem; line-height:1.6; margin:5px 0 10px; display:block; }
+.design-detail-extra { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.design-detail-extra figure { margin:0; }
+.design-detail-extra img { width:100%; height:auto; display:block; border-radius:8px; }
+@media (max-width:600px) {
+  .admin-design-page.design-grid-ready .design-idea-list { gap:7px; }
+  .admin-design-page.design-grid-ready .design-idea-card { border-radius:8px; }
+  .admin-design-page.design-grid-ready .design-idea-summary { padding:7px 5px 9px; }
+  .admin-design-page.design-grid-ready .design-idea-summary h2 { font-size:clamp(.72rem,3.1vw,.9rem); }
+  .admin-design-page.design-grid-ready .design-image-preview::after { width:20px; height:20px; font-size:14px; right:3px; bottom:3px; }
+  .admin-design-page.design-grid-editing .design-idea-sort { padding:4px; gap:3px; }
+  .admin-design-page.design-grid-editing .design-drag-handle { width:30px; height:30px; padding:6px; }
+  .admin-design-page.design-grid-editing .design-move-btn { width:28px; height:28px; }
+  .design-detail-header { padding:9px 10px; }
+  .design-detail-content { padding:10px; }
+  .design-detail-extra { grid-template-columns:1fr; }
+}
+

@@ -1,6 +1,8 @@
 (function () {
   var STORAGE_KEY = "joyforest_admin_design_ideas_order_v1";
   var DELETED_STORAGE_KEY = "joyforest_admin_design_ideas_deleted_v1";
+  var PRIORITY_MIGRATION_KEY = "joyforest_admin_design_ideas_priority_20261226";
+  var priorityIds = ["hanging-cloud-vines-cloud-bench-construction", "grass-garden-cottage-landscape", "three-level-platform-fence-system"];
   var list = document.getElementById("design-idea-list");
   var status = document.getElementById("design-save-status");
   var activeCard = null;
@@ -88,6 +90,12 @@
       saved = [];
     }
     var deletedIds = readDeletedIds();
+    var needsPriorityMigration = true;
+    try { needsPriorityMigration = localStorage.getItem(PRIORITY_MIGRATION_KEY) !== "1"; } catch (error) {}
+    if (needsPriorityMigration) {
+      saved = priorityIds.concat((Array.isArray(saved) ? saved : []).filter(function (id) { return priorityIds.indexOf(id) === -1; }));
+      deletedIds = deletedIds.filter(function (id) { return priorityIds.indexOf(id) === -1; });
+    }
     cards().forEach(function (card) {
       if (deletedIds.indexOf(card.dataset.designId) !== -1) card.remove();
     });
@@ -105,6 +113,13 @@
       originalCards.forEach(function (card) {
         if (!restoredIds[card.dataset.designId]) list.appendChild(card);
       });
+    }
+    if (needsPriorityMigration) {
+      try {
+        localStorage.setItem(DELETED_STORAGE_KEY, JSON.stringify(deletedIds));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(currentOrder()));
+        localStorage.setItem(PRIORITY_MIGRATION_KEY, "1");
+      } catch (error) {}
     }
     updateNumbers();
     status.textContent = "共 " + cards().length + " 項構想｜此瀏覽器會自動保存排序";
@@ -176,7 +191,7 @@
     var target = element && element.closest ? element.closest(".design-idea-card") : null;
     if (target && target !== activeCard && target.parentNode === list) {
       var rect = target.getBoundingClientRect();
-      if (event.clientY < rect.top + rect.height / 2) list.insertBefore(activeCard, target);
+      if (event.clientX < rect.left + rect.width / 2) list.insertBefore(activeCard, target);
       else list.insertBefore(activeCard, target.nextElementSibling);
       updateNumbers();
     }
@@ -203,6 +218,102 @@
   restoreOrder();
 })();
 
+
+/* Compact three-column gallery: retain full descriptions and extra images. */
+(function () {
+  "use strict";
+  var page = document.body;
+  var list = document.getElementById("design-idea-list");
+  var toggle = document.getElementById("design-sort-toggle");
+  if (!list || !toggle) return;
+  var details = document.createElement("dialog");
+  details.className = "design-detail-dialog";
+  details.setAttribute("aria-labelledby", "design-detail-title");
+  details.innerHTML = '<header class="design-detail-header"><h2 id="design-detail-title"></h2><button type="button" class="design-detail-close" aria-label="關閉設計說明">×</button></header><div class="design-detail-content"></div>';
+  page.appendChild(details);
+  var title = details.querySelector("h2");
+  var content = details.querySelector(".design-detail-content");
+  var close = details.querySelector(".design-detail-close");
+  var focusBack = null;
+
+  function openDetails(card, trigger) {
+    var summary = card.querySelector(".design-idea-summary");
+    title.textContent = trigger.textContent.trim();
+    content.replaceChildren();
+    var figure = card.querySelector(".design-idea-card__body figure");
+    if (figure) {
+      var original = figure.querySelector("img");
+      var photo = original && original.cloneNode(false);
+      if (photo) {
+        photo.removeAttribute("loading");
+        photo.className = "design-detail-cover";
+        var direct = document.createElement("a");
+        direct.href = original.src;
+        direct.target = "_blank";
+        direct.rel = "noopener noreferrer";
+        direct.setAttribute("aria-label", "另開完整設計圖");
+        direct.appendChild(photo);
+        content.appendChild(direct);
+      }
+      var caption = figure.querySelector("figcaption");
+      if (caption) content.appendChild(caption.cloneNode(true));
+    }
+    Array.prototype.forEach.call(summary.children, function (element) {
+      if (element.tagName !== "H2") content.appendChild(element.cloneNode(true));
+    });
+    var others = Array.prototype.slice.call(card.querySelectorAll(".design-idea-card__body figure")).slice(1);
+    if (others.length) {
+      var gallery = document.createElement("div");
+      gallery.className = "design-detail-extra";
+      others.forEach(function (source) {
+        var figure = document.createElement("figure");
+        var img = source.querySelector("img");
+        if (img) {
+          var link = document.createElement("a");
+          link.href = img.src;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.appendChild(img.cloneNode(false));
+          figure.appendChild(link);
+        }
+        var caption = source.querySelector("figcaption");
+        if (caption) figure.appendChild(caption.cloneNode(true));
+        gallery.appendChild(figure);
+      });
+      content.appendChild(gallery);
+    }
+    focusBack = trigger;
+    details.showModal();
+    content.scrollTop = 0;
+    close.focus();
+  }
+
+  list.querySelectorAll(".design-idea-card").forEach(function (card) {
+    var heading = card.querySelector(".design-idea-summary h2");
+    if (!heading) return;
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "design-title-button";
+    button.textContent = heading.textContent.trim();
+    button.setAttribute("aria-haspopup", "dialog");
+    heading.replaceChildren(button);
+    button.addEventListener("click", function () { openDetails(card, button); });
+  });
+
+  toggle.addEventListener("click", function () {
+    var editing = toggle.getAttribute("aria-pressed") !== "true";
+    toggle.setAttribute("aria-pressed", String(editing));
+    toggle.textContent = editing ? "完成排序" : "管理排序";
+    page.classList.toggle("design-grid-editing", editing);
+  });
+  close.addEventListener("click", function () { details.close(); });
+  details.addEventListener("click", function (event) { if (event.target === details) details.close(); });
+  details.addEventListener("close", function () {
+    content.replaceChildren();
+    if (focusBack && focusBack.isConnected) focusBack.focus({preventScroll: true});
+  });
+  page.classList.add("design-grid-ready");
+})();
 
 /* Enlarge design references without changing the saved card order. */
 (function () {
@@ -330,3 +441,4 @@
     if (returnFocus && returnFocus.isConnected) returnFocus.focus({ preventScroll: true });
   });
 })();
+
