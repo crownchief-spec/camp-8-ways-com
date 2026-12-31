@@ -2290,9 +2290,54 @@ p:last-child { margin-bottom: 0; }
   border-width: 1px;
 }
 
-/* Homepage visual-first refresh */
-.hero-story-home .hero-actions .btn {
-  min-width: 160px;
+/* Home hero: key facts and two clear next steps. */
+.hero-story-home {
+  min-height: clamp(23rem, 48vh, 31rem);
+  padding-block: 2.75rem;
+}
+.hero-story-home .hero-media-overlay {
+  background: linear-gradient(180deg, rgba(26, 37, 28, 0.50), rgba(26, 37, 28, 0.78));
+}
+.hero-story-home .hero-key-points {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0.8rem auto 0.65rem;
+  padding: 0;
+  list-style: none;
+}
+.hero-key-points li {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  border-radius: 999px;
+  background: rgba(26, 37, 28, 0.36);
+  color: #fff9ed;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.hero-key-points .hero-key-points__rate {
+  flex-basis: 100%;
+  padding: 0 0 0.17rem;
+  border: 0;
+  background: transparent;
+  color: #ffe7ae;
+  font-size: 1.05rem;
+  font-weight: 750;
+}
+.hero-nearby {
+  margin: 0 auto 0.95rem;
+  color: #fff9ed;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.hero.hero-story-home .hero-actions .btn-secondary {
+  border-color: #f2ece1;
+  background: #f2ece1;
+  color: #343f35;
+}
+.hero.hero-story-home .hero-actions .btn-secondary:hover {
+  background: #fff9ed;
 }
 .visual-story-grid .visual-story-card-full {
   grid-column: 1 / -1;
@@ -7378,6 +7423,134 @@ textarea:focus {
   .facility-equipment-card,
   .site-main-nav .nav-link::after {
     transition: none;
+  }
+}
+
+/* Compact mobile page introductions. The text and links can still wrap at large text sizes. */
+@media (max-width: 768px) {
+  .site-header .site-header-bar {
+    min-height: 52px;
+  }
+
+  .site-header .brand-subline {
+    display: none;
+  }
+
+  .main > .hero,
+  .page-party-event-space .main > .party-hero-sales,
+  .page-pet-photo .main > .hero-with-video {
+    min-height: 0;
+    padding: 1.35rem 1rem;
+  }
+
+  .main > .hero-story-home {
+    min-height: clamp(16rem, 37vh, 20rem);
+    padding-block: 1.65rem;
+  }
+
+  .main > .hero > .container {
+    width: min(100%, 43rem);
+    padding-inline: 0.2rem;
+  }
+
+  .main > .hero .container::before,
+  .stories-hero__content::before {
+    content: none;
+  }
+
+  .main > .hero .forest-grad-kicker {
+    display: none;
+  }
+
+  .main > .hero h1,
+  .stories-hero__content h1 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.55rem, 6vw, 1.85rem);
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+  }
+
+  .main > .hero :is(.hero-sub, .hero-lead, .hero-text, .hero-hint) {
+    margin: 0.35rem auto 0.6rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .main > .hero .room-rate-badge {
+    display: inline-block;
+    margin: 0 auto 0.35rem;
+    padding: 0.26rem 0.65rem;
+  }
+
+  .main > .hero .room-rate-badge strong {
+    font-size: 0.9rem;
+  }
+
+  .main > .hero .hero-actions {
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+  }
+
+  .main > .hero .hero-actions .btn {
+    flex: 0 1 auto;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+
+  .main > .hero-story-home .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, 24rem);
+    margin-inline: auto;
+  }
+
+  .main > .hero-story-home .hero-actions .btn {
+    width: 100%;
+    max-width: none;
+  }
+
+  .main > .hero :is(.forest-grad-hero-price, .pet-hero-gift-note) {
+    margin: 0.4rem auto 0.5rem;
+    padding: 0.32rem 0.62rem;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .stories-hero {
+    min-height: 14rem;
+    align-items: center;
+  }
+
+  .stories-hero__content {
+    padding: 1.5rem 1rem;
+  }
+
+  .stories-hero__content > p:not(.stories-eyebrow) {
+    margin: 0 0 0.7rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .story-article-hero {
+    padding: 1.2rem 0 0.75rem;
+  }
+
+  .story-article-hero h1 {
+    margin-bottom: 0.5rem;
+    font-size: clamp(1.5rem, 6vw, 1.85rem);
+    line-height: 1.28;
+  }
+
+  .story-article-hero :is(.story-article-breadcrumb, .story-article-category, .story-article-deck) {
+    margin-bottom: 0.5rem;
+  }
+
+  .story-article-hero .story-article-deck {
+    font-size: 0.94rem;
+    line-height: 1.55;
   }
 }
 
