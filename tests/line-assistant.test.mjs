@@ -129,6 +129,25 @@ test("answers approved common questions without waiting for the AI model", async
   assert.equal(result.service, "campervan");
 });
 
+test("room access uses door-mounted PIN lock and keeps codes private", async () => {
+  const env = { AI: { run() { throw new Error("AI must not be called for room access"); } } };
+  for (const text of ["怎麼自助入住？", "雲朵房怎麼開門？", "還是要去信箱拿鑰匙嗎？"]) {
+    const result = await generateLineAssistantReply(env, { text, history: [], previousService: "campsite" });
+    assert.equal(result.pause, false);
+    assert.match(result.reply, /房門密碼鎖.*自助入住/);
+    assert.doesNotMatch(result.reply, /信箱|鑰匙/);
+  }
+  const english = await generateLineAssistantReply(env, { text: "How do I self check-in?", history: [], previousService: "campsite" });
+  assert.equal(english.pause, false);
+  assert.match(english.reply, /keypad on the room door/);
+  for (const text of ["熱氣球房門鎖密碼是多少？", "忘記房門密碼", "房門打不開"]) {
+    const result = await generateLineAssistantReply(env, { text, history: [], previousService: "campsite" });
+    assert.equal(result.pause, true);
+    assert.equal(result.pauseReason, "room_access_review");
+    assert.match(result.reply, /核對預訂.*入住通知/);
+  }
+});
+
 test("adds the most relevant website page when an AI fallback omits a link", async () => {
   const result = await generateLineAssistantReply(
     {

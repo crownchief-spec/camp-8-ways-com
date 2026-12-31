@@ -28,6 +28,12 @@ const AVAILABILITY_RANGE_FOLLOWUP_RE = /^(?:那|那麼|那請問)?\s*\d{1,2}\s*(
 const SPECIAL_REQUEST_RE = /特殊需求|例外|通融|議價|優惠一點|便宜(?:一點|一些)|算便宜|殺價|打折|客製佈置|幫忙.{0,4}佈置|抓周佈置|生日佈置|求婚佈置|(?:提前|提早).{0,8}入住|(?:延後|晚點|延遲).{0,8}退房|(?:提早|提前).{0,8}交車|延後.{0,8}還車|異地還車|甲租乙還|長租|包月|企業合作|品牌合作|商業拍攝|婚禮|大型活動|無障礙|輪椅|醫療設備|特殊飲食|開發票|打統編|報帳/i;
 const CAMPSITE_RE = /露營區|熱氣球房|雲朵房|圓頂帳篷|豪華露營|包場|住宿|入住|退房/i;
 const CAMPERVAN_RE = /露營車|租車|還車|交車|自走式|車宿|駕照/i;
+const ROOM_ACCESS_INFO_RE = /自助入住|入住方式|如何入住|怎麼入住|密碼門|房門.{0,8}(?:密碼|鎖|開門)|(?:雲朵房|熱氣球房|房間).{0,10}(?:開門|進門|門鎖)|門鎖|開門密碼|電子門鎖|(?:信箱|鑰匙).{0,12}(?:入住|開門|拿|領|密碼)|(?:入住|開門|拿|取|領).{0,12}(?:信箱|鑰匙)|self[- ]check[- ]in|(?:room|tent).{0,12}(?:door|lock|passcode)|door (?:lock|code)|lockbox|key box|mailbox/i;
+const ROOM_ACCESS_REVIEW_RE = /(?:房門|門鎖|密碼門|入住|開門|帳篷|信箱).{0,12}(?:密碼|PIN|passcode).{0,12}(?:多少|幾號|幾碼|什麼|沒收到|不對|錯誤|再給|重傳|不開|不能|無法)|(?:忘記|沒收到|沒有收到|請提供|給我|告訴我|傳給我|重新傳|重發).{0,16}(?:房門|門鎖|入住|開門|信箱).{0,8}(?:密碼|PIN|passcode)|(?:房門|門鎖|密碼門|帳篷門).{0,10}(?:打不開|無法開|不能開)|(?:what(?:'s| is)|send me|didn't receive|forgot|wrong|invalid).{0,28}(?:door|room|tent|check-in).{0,12}(?:code|pin|passcode)/i;
+const ROOM_ACCESS_INFO_REPLY = "您好～兩房都採用房門密碼鎖自助入住。抵達後，請直接在您預訂的房門密碼鎖輸入私人入住通知提供的密碼，即可開門。\n\n入住說明：https://camp.8-ways.com/pages/faq";
+const ROOM_ACCESS_REVIEW_REPLY = "您好～兩房都採用房門密碼鎖自助入住。這部分小編先幫您核對預訂與私人入住通知，再回覆您。";
+const ROOM_ACCESS_INFO_REPLY_EN = "Both tents use a keypad on the room door for self check-in. Please enter the code from your private check-in notice directly on the keypad of your reserved tent.\n\nBooking guide: https://camp.8-ways.com/en/pages/booking/";
+const ROOM_ACCESS_REVIEW_REPLY_EN = "Both tents use a keypad on the room door. We’ll check your reservation and private check-in notice first, then get back to you.";
 const UNSAFE_OUTPUT_RE = /(?:已|幫您|替您).{0,12}(?:保留|預訂|訂房|訂車)|(?:檔期|日期).{0,8}(?:有空|可預訂|可以訂)|(?:匯款|轉帳)帳號|信用卡號/i;
 
 function taipeiToday() {
@@ -134,7 +140,23 @@ function fallbackReply(text, service) {
 }
 
 export async function generateLineAssistantReply(env, { text, history, previousService }) {
-  const service = inferService(text, previousService);
+  let service = inferService(text, previousService);
+  if (service !== "campervan" && (ROOM_ACCESS_REVIEW_RE.test(text) || ROOM_ACCESS_INFO_RE.test(text))) {
+    service = "campsite";
+    const english = /[A-Za-z]/.test(text) && !/[\u3400-\u9fff]/.test(text);
+    if (ROOM_ACCESS_REVIEW_RE.test(text)) return { reply: english ? ROOM_ACCESS_REVIEW_REPLY_EN : ROOM_ACCESS_REVIEW_REPLY, pause: true, pauseReason: "room_access_review", service };
+    const reply = english ? ROOM_ACCESS_INFO_REPLY_EN : ROOM_ACCESS_INFO_REPLY;
+    return {
+      reply,
+      pause: false,
+      service,
+      history: [
+        ...sanitizeHistory(history),
+        { role: "user", content: text },
+        { role: "assistant", content: reply }
+      ].slice(-20)
+    };
+  }
   let retrievedEntries = [];
   try {
     retrievedEntries = await findRelevantLineKnowledge(env, { text, service });

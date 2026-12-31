@@ -90,6 +90,7 @@ function reasonLabel(reason) {
   if (reason === "assistant_error") return "系統查詢暫時無法完成";
   if (reason === "unmatched_question") return "一般問答未能安全判斷";
   if (reason === "assistant_output_review") return "回覆內容需要檢查";
+  if (reason === "room_access_review") return "客人需要確認房門密碼鎖或入住通知";
   return "需要確認";
 }
 
