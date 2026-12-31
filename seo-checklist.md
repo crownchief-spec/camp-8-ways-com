@@ -45,10 +45,10 @@
 ## pages/booking.html
 - route: `/pages/booking.html`
 - title: 訂房與入住資訊｜LINE 預約・自助入住｜camp.8-ways.com
-- description: 加 LINE 預約，入住當日提供地址、導航、停車與取鑰匙方式。入住 17:00 後、退房 10:00 前。
+- description: 查看如何查詢空房、選房型、完成預約與入住前流程，優先使用 LINE 官方帳號聯絡，也保留 WhatsApp。
 - canonical: `https://camp.8-ways.com/pages/booking.html`
 - hero image: `../assets/images/index/taoyuan-glamping-exclusive-grass-100ping.jpg`
-- og image: `https://camp.8-ways.com/pages/../assets/images/index/taoyuan-glamping-exclusive-grass-100ping.jpg?page=pages-booking`
+- og image: `https://camp.8-ways.com/assets/images/og/pages-booking.jpg`
 - schema type: `WebSite`
 - noindex: `false`
 
