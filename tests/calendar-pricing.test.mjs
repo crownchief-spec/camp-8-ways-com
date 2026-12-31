@@ -39,12 +39,15 @@ test("2027 官方連假依各房型價格，春節指定期間優先", () => {
   }
 });
 
-test("一般週五、週六及週日依各房型定價", () => {
+test("一般週一至週四兩房均為 4,800 元，週五至週日維持原價", () => {
   for (const [ymd, balloon, cloud] of [
-    ["2026-12-10", 5800, 5000],
-    ["2026-12-11", 6800, 6000],
-    ["2026-12-12", 7500, 6800],
-    ["2026-12-13", 5800, 5000],
+    ["2027-01-11", 4800, 4800],
+    ["2027-01-12", 4800, 4800],
+    ["2027-01-13", 4800, 4800],
+    ["2027-01-14", 4800, 4800],
+    ["2027-01-15", 6800, 6000],
+    ["2027-01-16", 7500, 6800],
+    ["2027-01-17", 5800, 5000],
   ]) {
     assert.equal(displayedPrice("balloon", ymd), balloon, ymd);
     assert.equal(displayedPrice("cloud", ymd), cloud, ymd);
@@ -58,8 +61,9 @@ test("官方連假最後一天回到各房型一般價格", () => {
   ];
 
   for (const ymd of finalDates) {
-    assert.equal(displayedPrice("balloon", ymd), 5800, `${ymd} 熱氣球房`);
-    assert.equal(displayedPrice("cloud", ymd), 5000, `${ymd} 雲朵房`);
+    const sunday = new Date(ymd).getUTCDay() === 0;
+    assert.equal(displayedPrice("balloon", ymd), sunday ? 5800 : 4800, `${ymd} 熱氣球房`);
+    assert.equal(displayedPrice("cloud", ymd), sunday ? 5000 : 4800, `${ymd} 雲朵房`);
   }
 });
 

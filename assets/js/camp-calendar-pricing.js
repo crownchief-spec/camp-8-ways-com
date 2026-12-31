@@ -1,3 +1,4 @@
+"use strict";
 (() => {
   // src/data/calendar/calendarHolidayBlocks2026.ts
   var calendarHolidayBlocks2026 = [
@@ -77,7 +78,8 @@
     balloon: {
       label: "\u71B1\u6C23\u7403\u623F",
       shortLabel: "\u71B1\u6C23\u7403",
-      weekday: 5800,
+      weekday: 4800,
+      sunday: 5800,
       friday: 6800,
       saturday: 7500,
       longHoliday: 7800,
@@ -86,7 +88,8 @@
     cloud: {
       label: "\u96F2\u6735\u623F",
       shortLabel: "\u96F2\u6735",
-      weekday: 5e3,
+      weekday: 4800,
+      sunday: 5e3,
       friday: 6e3,
       saturday: 6800,
       longHoliday: 6800,
@@ -127,7 +130,7 @@
     const key = formatYmdLocal(night);
     const specialPrice = calendarSpecialNightlyPrices[key];
     const weekday = night.getDay();
-    const regularPrice = weekday === 5 ? cfg.friday : weekday === 6 ? cfg.saturday : cfg.weekday;
+    const regularPrice = weekday === 0 ? cfg.sunday : weekday === 5 ? cfg.friday : weekday === 6 ? cfg.saturday : cfg.weekday;
     const isNewYearsEve = m === 11 && d === 31;
     const amount = specialPrice ?? (holidayOverrideSet.has(key) || isNewYearsEve ? cfg.longHoliday : regularPrice);
     return {

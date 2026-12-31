@@ -5,7 +5,7 @@ import { formatYmdLocal } from "../calendar/calendarHolidayUtils";
 
 export const BOOKING_WINDOW_MONTHS = 6;
 
-/** 星期五、星期六（入住夜）→ 假日價；週日～週四 → 平日價 */
+/** 星期五、星期六入住晚是否為週末。 */
 export function isFridayOrSaturdayLocal(y: number, m: number, d: number): boolean {
   const dow = new Date(y, m, d).getDay();
   return dow === 5 || dow === 6;
@@ -60,7 +60,11 @@ export function resolveResourceRowDisplay(
   const key = formatYmdLocal(night);
   const specialPrice = calendarSpecialNightlyPrices[key];
   const weekday = night.getDay();
-  const regularPrice = weekday === 5 ? cfg.friday : weekday === 6 ? cfg.saturday : cfg.weekday;
+  const regularPrice =
+    weekday === 0 ? cfg.sunday :
+    weekday === 5 ? cfg.friday :
+    weekday === 6 ? cfg.saturday :
+    cfg.weekday;
   const isNewYearsEve = m === 11 && d === 31;
   const amount =
     specialPrice ??

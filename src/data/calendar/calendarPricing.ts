@@ -9,8 +9,9 @@ export interface PricedCalendarResource {
   label: string;
   /** 月曆格內簡稱 */
   shortLabel: string;
-  /** 一般住宿日 */
+  /** 一般週一至週四入住晚 */
   weekday: number;
+  sunday: number;
   friday: number;
   saturday: number;
   /** 官方連假每一天所對應的前一住宿晚，以及每年 12/31 跨年夜 */
@@ -32,7 +33,8 @@ export const calendarResourcePricing: {
   balloon: {
     label: "熱氣球房",
     shortLabel: "熱氣球",
-    weekday: 5800,
+    weekday: 4800,
+    sunday: 5800,
     friday: 6800,
     saturday: 7500,
     longHoliday: 7800,
@@ -41,7 +43,8 @@ export const calendarResourcePricing: {
   cloud: {
     label: "雲朵房",
     shortLabel: "雲朵",
-    weekday: 5000,
+    weekday: 4800,
+    sunday: 5000,
     friday: 6000,
     saturday: 6800,
     longHoliday: 6800,
