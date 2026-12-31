@@ -1,0 +1,27 @@
+.room-rate-badge {
+  box-sizing: border-box;
+  display: inline-grid;
+  gap: 0.2rem;
+  max-inline-size: 100%;
+  margin: 0 auto var(--space-md, 1rem);
+  padding: 0.65rem 1rem;
+  border: 1px solid #e6bb5b;
+  border-radius: 6px;
+  background-color: #ffeab4;
+  color: #302111;
+  text-align: center;
+  text-shadow: none;
+  overflow-wrap: anywhere;
+}
+
+.room-rate-badge strong {
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.room-rate-badge span {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
