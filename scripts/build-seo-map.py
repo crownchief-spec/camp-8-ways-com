@@ -119,6 +119,7 @@ def build_entry(page_path: Path, brand: dict) -> dict:
         "lang": page_lang(page_file, html),
         "title": title,
         "description": description,
+        "keywords": "" if noindex else extract_meta(html, "keywords"),
         "canonical": canonical or to_absolute_url(route),
         "hero_image": hero_rel or hero_raw,
         "og_image": og_image,

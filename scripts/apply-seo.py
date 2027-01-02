@@ -250,6 +250,8 @@ def build_head_seo(entry: dict, brand: dict, hreflang: str, redirect: bool, html
     og_type = og_type_for_schema(entry.get("schema_type", "WebPage"))
     og_title = h(unescape(entry["title"]), quote=True)
     og_desc = h(unescape(entry["description"]), quote=True)
+    keywords = h(unescape(entry.get("keywords", "")), quote=True)
+    keywords_meta = f'  <meta name="keywords" content="{keywords}">\n' if keywords and not entry.get("noindex") and not redirect else ""
     og_url = entry["canonical"]
     og_image = entry["og_image"]
 
@@ -287,7 +289,7 @@ def build_head_seo(entry: dict, brand: dict, hreflang: str, redirect: bool, html
   <meta name="theme-color" content="{brand['theme_color']}">
   <title>{og_title}</title>
   <meta name="description" content="{og_desc}">
-  <link rel="canonical" href="{og_url}">
+{keywords_meta}  <link rel="canonical" href="{og_url}">
 {hreflang_block}{robots}  <meta property="og:type" content="{og_type}">
   <meta property="og:url" content="{og_url}">
   <meta property="og:title" content="{og_title}">
