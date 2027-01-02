@@ -1,6 +1,6 @@
 import type { CalendarResourceId } from "../../data/calendar/calendarPricing";
 import { calendarResourcePricing } from "../../data/calendar/calendarPricing";
-import { calendarSpecialNightlyPrices } from "../../data/calendar/calendarSpecialNightlyPrices";
+import { calendarSpecialNightlyPrices, calendarSpecialNightlyPricesByResource } from "../../data/calendar/calendarSpecialNightlyPrices";
 import { formatYmdLocal } from "../calendar/calendarHolidayUtils";
 
 export const BOOKING_WINDOW_MONTHS = 6;
@@ -58,7 +58,7 @@ export function resolveResourceRowDisplay(
   }
   const night = new Date(y, m, d);
   const key = formatYmdLocal(night);
-  const specialPrice = calendarSpecialNightlyPrices[key];
+  const specialPrice = calendarSpecialNightlyPricesByResource[key]?.[resourceId] ?? calendarSpecialNightlyPrices[key];
   const weekday = night.getDay();
   const regularPrice =
     weekday === 0 ? cfg.sunday :

@@ -112,6 +112,10 @@
     "2027-02-09": 7800,
     "2027-02-10": 7800
   };
+  var calendarSpecialNightlyPricesByResource = {
+    // 2027-01-09 熱氣球房單晚限定；不調整雲朵房或其他日期。
+    "2027-01-09": { balloon: 6800 }
+  };
 
   // src/lib/date/datePricingUtils.ts
   var BOOKING_WINDOW_MONTHS = 6;
@@ -128,7 +132,7 @@
     }
     const night = new Date(y, m, d);
     const key = formatYmdLocal(night);
-    const specialPrice = calendarSpecialNightlyPrices[key];
+    const specialPrice = calendarSpecialNightlyPricesByResource[key]?.[resourceId] ?? calendarSpecialNightlyPrices[key];
     const weekday = night.getDay();
     const regularPrice = weekday === 0 ? cfg.sunday : weekday === 5 ? cfg.friday : weekday === 6 ? cfg.saturday : cfg.weekday;
     const isNewYearsEve = m === 11 && d === 31;

@@ -84,3 +84,18 @@ test("2027 春節 2/4～2/10 每晚兩房均為 7,800 元，已預訂優先", ()
     assert.equal(pricing.resolveResourceRowDisplay("rv", 2027, 1, day, false).kind, "hidden");
   }
 });
+
+
+test("2027/01/09 僅熱氣球房特定入住夜為 6,800 元，其他房型及日期不變", () => {
+  assert.equal(displayedPrice("balloon", "2027-01-09"), 6800);
+  assert.equal(displayedPrice("cloud", "2027-01-09"), 6800);
+  assert.equal(displayedPrice("balloon", "2027-01-16"), 7500);
+  assert.equal(displayedPrice("balloon", "2027-01-10"), 5800);
+  assert.equal(displayedPrice("balloon", "2027-02-06"), 7800);
+  for (const room of ["balloon", "cloud"]) {
+    const booked = pricing.resolveResourceRowDisplay(room, 2027, 0, 9, true);
+    assert.equal(booked.kind, "booked");
+    assert.equal("formattedPrice" in booked, false);
+  }
+  assert.equal(pricing.resolveResourceRowDisplay("rv", 2027, 0, 9, false).kind, "hidden");
+});
